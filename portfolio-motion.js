@@ -7,6 +7,8 @@
   }
 
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const caseHeaderOffset = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--folio-case-nav-top')) || 48;
+  const caseChapterOffset = (nav) => caseHeaderOffset() + (nav?.matches('.case-contents-nav') && getComputedStyle(nav).position === 'fixed' ? 0 : nav?.getBoundingClientRect().height || 0);
   const desktopPreference = window.matchMedia('(min-width: 851px)');
   let activeContext = null;
   let activeMotionRoot = null;
@@ -705,7 +707,7 @@
       if (!target) return;
       event.preventDefault();
       setActiveChapter(link.getAttribute('href'));
-      const offset = 48 + storyNav.getBoundingClientRect().height;
+      const offset = caseChapterOffset(storyNav);
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.history.replaceState(null, '', link.getAttribute('href'));
       window.scrollTo({ top, behavior: motionPreference.matches ? 'auto' : 'smooth' });
@@ -1349,7 +1351,7 @@
         if (!target) return;
         event.preventDefault();
         event.stopPropagation();
-        const top = target.getBoundingClientRect().top + window.scrollY - 48 - anchorNav.offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - caseChapterOffset(anchorNav);
         window.history.replaceState(null, '', link.getAttribute('href'));
         window.scrollTo({ top, behavior: motionPreference.matches ? 'auto' : 'smooth' });
       });
@@ -1704,12 +1706,49 @@
       walkthrough.replaceChildren(panel);
     }
 
+    if (nav) {
+      page.classList.add('case-contents-layout');
+      nav.classList.add('case-contents-nav');
+      if (!nav.querySelector('.case-chapter-links')) {
+        const links = document.createElement('div');
+        links.className = 'case-chapter-links';
+        links.id = 'case-chapter-links';
+        links.append(...nav.querySelectorAll('a[href^="#"]'));
+        const toggle = document.createElement('button');
+        toggle.className = 'case-contents-toggle';
+        toggle.type = 'button';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', links.id);
+        toggle.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h2m3 0h9M3 10h2m3 0h9M3 15h2m3 0h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Contents</span>';
+        nav.replaceChildren(toggle, links);
+      }
+    }
+
     if (nav === currentCaseNavigation) return;
     caseNavigationController?.abort();
     currentCaseNavigation = nav;
     if (!nav) return;
     caseNavigationController = new AbortController();
     const signal = caseNavigationController.signal;
+    const contentsToggle = nav.querySelector('.case-contents-toggle');
+    const setContentsOpen = (open, returnFocus = false) => {
+      if (!contentsToggle) return;
+      nav.classList.toggle('is-contents-open', open);
+      contentsToggle.setAttribute('aria-expanded', String(open));
+      if (returnFocus) contentsToggle.focus({ preventScroll: true });
+    };
+    if (contentsToggle) {
+      contentsToggle.addEventListener('click', () => setContentsOpen(contentsToggle.getAttribute('aria-expanded') !== 'true'), { signal });
+      nav.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || contentsToggle.getAttribute('aria-expanded') !== 'true') return;
+        event.preventDefault();
+        setContentsOpen(false, true);
+      }, { signal });
+      document.addEventListener('pointerdown', (event) => {
+        if (!nav.contains(event.target)) setContentsOpen(false);
+      }, { signal });
+      window.matchMedia('(min-width: 900px)').addEventListener('change', () => setContentsOpen(false), { signal });
+    }
     const entries = [...nav.querySelectorAll('a[href^="#"]')]
       .map((link) => ({ link, section: page.querySelector(link.getAttribute('href')) }))
       .filter(({ section }) => section);
@@ -1722,7 +1761,7 @@
     let frame = 0;
     const update = () => {
       frame = 0;
-      const probe = 48 + nav.offsetHeight + Math.min(120, window.innerHeight * 0.15);
+      const probe = caseChapterOffset(nav) + Math.min(120, window.innerHeight * 0.15);
       let active = entries[0]?.link;
       entries.forEach(({ link, section }) => {
         if (section.getBoundingClientRect().top <= probe) active = link;
@@ -1740,8 +1779,9 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       activate(link);
+      if (contentsToggle?.getAttribute('aria-expanded') === 'true') setContentsOpen(false, true);
       history.replaceState(null, '', link.getAttribute('href'));
-      window.scrollTo({ top: entry.section.getBoundingClientRect().top + window.scrollY - 48 - nav.offsetHeight, behavior: motionPreference.matches ? 'auto' : 'smooth' });
+      window.scrollTo({ top: entry.section.getBoundingClientRect().top + window.scrollY - caseChapterOffset(nav), behavior: motionPreference.matches ? 'auto' : 'smooth' });
     }, { capture: true, signal });
     update();
   }
@@ -1783,12 +1823,18 @@
     storyNav.className = 'case-anchor-nav kb-story-nav';
     storyNav.setAttribute('aria-label', 'CTAG-KB case study chapters');
     storyNav.innerHTML = `
-      <a class="is-current" href="#problem" aria-current="location">Problem</a>
-      <a href="#research">Research</a>
-      <a href="#design">Design</a>
-      <a href="#test">Test</a>
-      <a href="#solution">Solution</a>
-      <a href="#reflection">Reflection</a>`;
+      <button class="case-contents-toggle" type="button" aria-expanded="false" aria-controls="case-chapter-links">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h2m3 0h9M3 10h2m3 0h9M3 15h2m3 0h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Contents</span>
+      </button>
+      <div class="case-chapter-links" id="case-chapter-links">
+        <a class="is-current" href="#problem" aria-current="location"><span>Problem</span></a>
+        <a href="#research"><span>Research</span></a>
+        <a href="#design"><span>Design</span></a>
+        <a href="#test"><span>Test</span></a>
+        <a href="#solution"><span>Solution</span></a>
+        <a href="#reflection"><span>Reflection</span></a>
+      </div>`;
 
     const story = document.createElement('div');
     story.className = 'kb-story';
@@ -2067,7 +2113,7 @@
         if (isCurrent) item.setAttribute('aria-current', 'location');
         else item.removeAttribute('aria-current');
       });
-      const offset = 48 + storyNav.getBoundingClientRect().height;
+      const offset = caseChapterOffset(storyNav);
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.history.replaceState(null, '', link.getAttribute('href'));
       window.scrollTo({ top, behavior: motionPreference.matches ? 'auto' : 'smooth' });

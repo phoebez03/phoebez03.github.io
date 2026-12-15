@@ -1,0 +1,466 @@
+/* Shared glass material. Photographs, product screens and project accents stay intact. */
+:root {
+  --folio-glass: linear-gradient(145deg, #ffffffb8, #ffffff70);
+  --folio-edge: #ffffffd6;
+  --folio-shadow: 0 12px 34px #243b5710, inset 0 1px 0 #fffffff2,
+    inset 0 -1px 0 #ffffff70;
+}
+
+/* A floating, grouped navigation surface, with a solid readable fallback. */
+.apple-home .global-nav {
+  inset: 12px 20px auto;
+  max-width: 1060px;
+  height: 54px;
+  margin-inline: auto;
+  color: #333940;
+  background: #f5f7faf0;
+  border: 1px solid var(--folio-edge);
+  border-radius: 999px;
+  box-shadow: var(--folio-shadow), 0 0 0 1px #8a99ab16;
+}
+.apple-home .nav-inner { width: 100%; padding-inline: 22px 9px; }
+.apple-home .global-nav nav { gap: 4px; }
+.apple-home .global-nav nav a {
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.apple-home .global-nav nav a.active {
+  color: #1f252c;
+  background: #ffffff8c;
+  border-color: #ffffffb8;
+  box-shadow: 0 2px 6px #263e5410, inset 0 1px #fff;
+}
+.apple-home .global-nav nav a.active::after { display: none; }
+.apple-home .global-nav a:hover { color: #0066cc; }
+.apple-home .global-nav a:focus-visible { outline-offset: 2px; }
+
+/* Subtle color behind the material makes the translucency visible. */
+.apple-home .homepage-hero.hero-atlas {
+  background: radial-gradient(ellipse at 78% 18%, #e1ecf5 0, transparent 54%),
+    radial-gradient(ellipse at 14% 85%, #ede8e2 0, transparent 46%), #f6f7f9;
+}
+.apple-home :is(.intro-note, .projects-window, .contact-widget, .tool-dock) {
+  background: #f9fbfce8;
+  border: 1px solid var(--folio-edge);
+  box-shadow: var(--folio-shadow), 0 0 0 1px #8a99ab14;
+}
+.apple-home :is(.intro-note, .projects-window) { border-radius: 18px; }
+.apple-home .window-bar {
+  background: linear-gradient(180deg, #ffffff80, #ffffff26);
+  border-bottom-color: #798a9b16;
+  color: #596471;
+}
+.apple-home .note-greeting { color: #68717c; }
+.apple-home .mini-projects a { color: #596471; }
+.apple-home .tool-dock { border-radius: 23px; }
+.apple-home .dock-divider { background: #788b9f33; }
+.apple-home .studio-window {
+  border-color: #ffffffdc;
+  box-shadow: 0 15px 40px #253d5512, inset 0 1px #fff;
+}
+
+/* Keep the photographs and device screens as the visual focus. */
+.apple-home .project-section {
+  background: linear-gradient(180deg, #f6f7f9, #eef2f6 48%, #f6f7f9);
+}
+.apple-home .project-feature {
+  position: relative;
+  background: linear-gradient(140deg, #ffffffb8, #ffffff5c);
+  border: 1px solid var(--folio-edge);
+  box-shadow: var(--folio-shadow);
+  border-radius: 30px;
+}
+.apple-home .project-feature::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 1px 1px 0 #ffffffe6, inset -1px -1px 0 #ffffff52;
+}
+.apple-home .project-feature:is(:hover, :focus-within) {
+  box-shadow: 0 18px 44px #243b5717, inset 0 1px 0 #fff;
+}
+.apple-home .feature-keywords li {
+  background: #ffffffe0;
+  border-color: #c7cfd77a;
+  box-shadow: inset 0 1px #fff;
+}
+.apple-home .feature-cta > span {
+  background: #ffffff9c;
+  border-color: #fff;
+  box-shadow: 0 2px 6px #253b5710, inset 0 1px #fff;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .apple-home .global-nav,
+  .apple-home :is(.intro-note, .projects-window, .contact-widget, .tool-dock) {
+    background: var(--folio-glass);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  .apple-home .global-nav {
+    background: linear-gradient(150deg, #ffffffb8, #f5f8fc85);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    backdrop-filter: blur(24px) saturate(165%);
+  }
+}
+
+@media (max-width: 680px) {
+  .apple-home .global-nav { inset: 9px 10px auto; height: 49px; }
+  .apple-home .nav-inner { padding-inline: 13px 5px; }
+  .apple-home .brand { font-size: 11px; gap: 6px; }
+  .apple-home .global-nav nav { gap: 0; font-size: 11px; }
+  .apple-home .global-nav nav a { padding: 8px 6px; }
+  .apple-home .project-feature { border-radius: 24px; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .apple-home .global-nav,
+  .apple-home :is(.intro-note, .projects-window, .contact-widget, .tool-dock, .project-feature) {
+    background: #fdfefe;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: #a7b1bd;
+  }
+  .apple-home .feature-index, .apple-home .note-greeting,
+  .apple-home .window-bar, .apple-home .mini-projects a { color: #4a515b; }
+}
+
+/* The same material and spacing across the remaining page families. */
+:root { --folio-case-nav-top: 78px; }
+html:root body :is(.global-nav, .site-header) {
+  z-index: 100;
+  height: 54px;
+  color: #333940;
+  background: linear-gradient(150deg, #ffffffed, #f5f8fce8);
+  border: 1px solid var(--folio-edge);
+  border-radius: 999px;
+  box-shadow: var(--folio-shadow), 0 0 0 1px #8a99ab16;
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+html:root body .global-nav {
+  inset: 12px 20px auto;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+html:root body .site-header {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(calc(100% - 40px), 1060px);
+  margin: 12px auto 0;
+  padding: 0 9px 0 22px;
+}
+html:root body .nav-inner { width: 100%; height: 100%; padding-inline: 22px 9px; }
+html:root body :is(.brand, .site-logo) {
+  flex: 0 0 auto;
+  color: #333940;
+  font-size: 12px;
+  white-space: nowrap;
+}
+html:root body :is(.global-nav, .site-header) nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+html:root body :is(.global-nav, .site-header) nav a {
+  position: relative;
+  color: #333940;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  line-height: 1.47;
+  white-space: nowrap;
+}
+html:root body :is(.global-nav, .site-header) nav a.active {
+  color: #1f252c;
+  background: #ffffff8c;
+  border-color: #ffffffb8;
+  box-shadow: 0 2px 6px #263e5410, inset 0 1px #fff;
+}
+html:root body :is(.global-nav, .site-header) nav a.active::after { display: none; }
+html:root body :is(.global-nav, .site-header) a:hover { color: #0066cc; }
+html:root body :is(.global-nav, .site-header) a:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+html:root :is(.apple-about, .playground-page, .inner-page) {
+  background: radial-gradient(ellipse at 90% 0, #e6eef6 0, transparent 700px), #f8f9fb;
+}
+html:root .case-page {
+  background: radial-gradient(ellipse at 90% 0, #e7eef5 0, transparent 850px), #fbfcfd;
+}
+html:root .case-page :is(.case-hero, .kb-intro-opening) { background-color: transparent; }
+html:root .case-page .case-anchor-nav {
+  top: var(--folio-case-nav-top) !important;
+  z-index: 30;
+  width: min(calc(100% - 40px), 1120px);
+  min-height: 48px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  background: #f8fafbe8;
+  border: 1px solid var(--folio-edge);
+  border-radius: 999px;
+  box-shadow: var(--folio-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  scrollbar-width: none;
+}
+html:root .case-page .case-anchor-nav::-webkit-scrollbar { display: none; }
+html:root .case-page :is(
+  .kb-problem-card:not(:first-child), .kb-prototype-card, .mvp-card,
+  .bumble-system-card, .bumble-story-panel:not(.bumble-story-panel--takeaway),
+  .pagelens-component-gallery > figure
+) {
+  background: var(--folio-glass) !important;
+  border-color: var(--folio-edge) !important;
+  box-shadow: var(--folio-shadow) !important;
+}
+html:root .case-page :is(.kb-review-tabs, .pagelens-simplify-tabs) {
+  background: #edf1f4c9;
+  border: 1px solid #ffffffd6;
+  box-shadow: inset 0 1px #fff, 0 3px 10px #243b570a;
+}
+
+/* About keeps its paper photos, handwriting, and personal scrapbook layout. */
+html:root .apple-about .intro-note {
+  background: var(--folio-glass);
+  border: 1px solid var(--folio-edge);
+  border-radius: 16px;
+  clip-path: none;
+  box-shadow: var(--folio-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+html:root .apple-about .intro-note p { color: #50564f; }
+html:root .apple-about :is(.path-board, .skill-board, .offscreen-board)::before {
+  background: linear-gradient(145deg, #ffffffa8, #eef3f675);
+  border: 1px solid var(--folio-edge);
+  border-radius: 26px;
+  clip-path: none;
+  box-shadow: var(--folio-shadow);
+}
+html:root .apple-about .about-jump-links {
+  padding: 14px 16px;
+  background: #ffffffa8;
+  border: 1px solid var(--folio-edge);
+  border-radius: 20px;
+  box-shadow: var(--folio-shadow);
+}
+html:root .apple-about .about-jump-links a { color: #596471; }
+
+/* Playground controls and slide frames share the same surface. */
+html:root .playground-page :is(.playground-entry-points a:not(.is-active), .fold-card) {
+  background: var(--folio-glass);
+  border-color: var(--folio-edge);
+  box-shadow: var(--folio-shadow);
+}
+html:root .playground-page .fold-controls button {
+  background: #ffffffbc;
+  border-color: var(--folio-edge);
+  box-shadow: var(--folio-shadow);
+}
+html:root .playground-page .fold-controls button:is(:hover, :focus-visible) {
+  color: #0066cc;
+  background: #fff;
+}
+
+/* Image viewers stay modal and retain the existing close/zoom controls. */
+html:root :is(.painting-dialog, .kb-image-dialog, .pagelens-image-dialog) {
+  background: #f8fafbf2;
+  border: 1px solid var(--folio-edge);
+  box-shadow: 0 28px 90px #142b4540, inset 0 1px #fff;
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+/* Small utility pages receive the material without changing their behavior. */
+html:root body:has(#client-id), html:root body:has(.next-error-h1) {
+  color: #29292c;
+  background: radial-gradient(ellipse at 80% 15%, #e1ecf5, transparent 65%), #f6f7f9;
+}
+html:root body:has(#client-id) main,
+html:root body:has(.next-error-h1) > div > div {
+  background: var(--folio-glass);
+  border: 1px solid var(--folio-edge);
+  border-radius: 26px;
+  box-shadow: var(--folio-shadow);
+}
+html:root body:has(.next-error-h1) > div > div { margin: 20px; padding: 32px; }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root body :is(.global-nav, .site-header) {
+    background: linear-gradient(150deg, #ffffffb8, #f5f8fc85);
+  }
+}
+@media (max-width: 680px) {
+  :root { --folio-case-nav-top: 68px; }
+  html:root body :is(.global-nav, .site-header) { height: 49px; }
+  html:root body .global-nav { inset: 9px 10px auto; }
+  html:root body .site-header {
+    top: 9px;
+    width: calc(100% - 20px);
+    margin-top: 9px;
+    padding-inline: 13px 5px;
+  }
+  html:root body .nav-inner { padding-inline: 13px 5px; gap: 0; }
+  html:root body :is(.brand, .site-logo) { font-size: 11px; gap: 6px; }
+  html:root body :is(.global-nav, .site-header) nav { gap: 0; font-size: 11px; }
+  html:root body :is(.global-nav, .site-header) nav a { padding: 8px 6px; }
+  html:root .case-page .case-anchor-nav {
+    width: calc(100% - 24px);
+    min-height: 44px;
+    padding-inline: 16px;
+    gap: 18px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --folio-glass: #fdfefe; --folio-edge: #a7b1bd; }
+  html:root body :is(.global-nav, .site-header),
+  html:root .case-page .case-anchor-nav,
+  html:root .apple-about :is(.intro-note, .about-jump-links),
+  html:root :is(.painting-dialog, .kb-image-dialog, .pagelens-image-dialog) {
+    color: #29292c;
+    background: #fdfefe;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Shared project chapter list: compact, vertical, and clear of the reading column. */
+html:root .case-page.case-contents-layout .case-contents-nav {
+  position: fixed;
+  inset: auto auto auto 16px;
+  top: 50% !important;
+  transform: translateY(-50%);
+  display: block;
+  width: 112px;
+  height: auto;
+  min-height: 0;
+  max-height: calc(100svh - 120px);
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--folio-edge);
+  background: #f8fafbe8;
+  border-radius: 22px;
+  box-shadow: var(--folio-shadow), inset 0 1px #fff;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+html:root .case-contents-nav .case-contents-toggle { display: none; }
+html:root .case-contents-nav .case-chapter-links { display: flex; flex-direction: column; gap: 4px; }
+html:root .case-page.case-contents-layout .case-chapter-links a[href] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  color: #596471;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+html:root .case-page.case-contents-layout .case-contents-nav :is(.case-chapter-links a, .case-contents-toggle) > span {
+  display: inline;
+  opacity: 1;
+}
+html:root .case-page.case-contents-layout .case-chapter-links a[href].is-current {
+  color: #0066cc;
+  background: #ffffffed;
+  border-color: #ffffff;
+  box-shadow: 0 2px 8px #243b570c;
+}
+html:root .case-page.case-contents-layout .case-chapter-links a[href]:hover { color: #0066cc; background: #ffffff80; }
+@media (min-width: 900px) {
+  html:root .case-page.case-contents-layout :is(
+    .case-hero, .case-section, .reflection-section, .case-next, .site-footer,
+    .bumble-v2-section, .impress-impact-simple, .pagelens-impact, .pagelens-reflection
+  ) {
+    padding-left: max(184px, var(--page-gutter, 24px), calc((100vw - 1200px) / 2)) !important;
+  }
+}
+@media (max-width: 899px) {
+  html:root .case-page.case-contents-layout .case-contents-nav {
+    top: auto !important;
+    bottom: 20px;
+    left: 12px;
+    width: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    transform: none;
+    background: transparent;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:root .case-page.case-contents-layout .case-contents-nav .case-contents-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    width: auto;
+    padding: 10px 14px;
+    color: #333940;
+    background: #f8fafbe8;
+    border: 1px solid var(--folio-edge);
+    border-radius: 999px;
+    box-shadow: var(--folio-shadow), 0 0 0 1px #8a99ab16;
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  html:root .case-contents-nav .case-chapter-links {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 136px;
+    max-height: calc(100svh - 160px);
+    padding: 8px;
+    overflow: auto;
+    background: #f8fafbf5;
+    border: 1px solid var(--folio-edge);
+    border-radius: 20px;
+    box-shadow: var(--folio-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  html:root .case-contents-nav.is-contents-open .case-chapter-links { display: flex; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html:root .case-page.case-contents-layout .case-contents-nav,
+  html:root .case-page.case-contents-layout .case-contents-nav :is(.case-contents-toggle, .case-chapter-links) {
+    background: #fdfefe;
+    border-color: #a7b1bd;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:root .case-page.case-contents-layout .case-chapter-links a[href].is-current {
+    color: #0066cc;
+    background: #eaf3ff;
+    border-color: #b7d5f4;
+  }
+}

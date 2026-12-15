@@ -49,23 +49,31 @@ Avoid decorative em dashes and repeated hyphen constructions in headings. Use pu
 - Case-study content width: 1200px maximum.
 - Major sections should feel complete within one viewport when content length permits.
 
+## Shared glass material (2026-12-15)
+
+The user approved the homepage glass preview and explicitly extended it to the whole site. `folio-glass.css` is the shared final override loaded by all sixteen HTML entries. It replaces the homepage-only trial stylesheet and supersedes the previous black navigation / no-glass direction. This is a CSS web adaptation of the macOS skill's material and grouping principles, without native SwiftUI, WebGL, html2canvas, or a new runtime dependency.
+
+Use a floating light navigation capsule, translucent chrome, subtle edges and restrained shadows. Keep editorial sections open; apply material only to existing card surfaces and controls. Preserve project accents, yellow Bumble highlights, dark demonstration panels, original screenshots, photos, handwriting, and device artwork. About retains its paper photos over a glass backing. Galleries and same-page image dialogs retain their existing interactions. Provide readable fallback fills and reduced-transparency/high-contrast styles.
+
+All four case studies use the same compact, left-aligned vertical chapter list inside one glass panel at 900px and wider, with content padded clear of it; below 900px, a left-bottom Contents disclosure opens the same straight list without reducing the reading width. Keep each project's existing chapter names and targets, unnumbered at 12px, with a 112px desktop panel and a 136px narrow-screen disclosure. The current chapter has a subtle inset highlight. Arc layouts, connecting lines, nodes and staggered capsules were rejected by the user; retain the simple list. Selecting a chapter or pressing Escape closes it and returns focus to the toggle; outside clicks also close it. Shared JavaScript uses the header offset alone for fixed sidebars, and falls back to adding navigation height for the original horizontal layout if the shared stylesheet is removed. CTAG-KB screenshot callouts and comparison notes retain their original solid blue backgrounds and white text for prominence, with original 2px blue target outlines and connecting arrows; comparison tags retain their original white background and blue text. Do not apply glass overrides to image annotations. Removing the shared stylesheet falls back to the old offset. The user approved the shared appearance and compact vertical chapter lists for publication on 2026-12-15.
+
 ## Components
 
 - Keyword badges: pill shape, 30px minimum height, 6px × 11px padding, 8px gap.
 - Cards: 18–20px radius, subtle hairline border, restrained elevation.
 - Primary action: blue pill or circular control with a visible focus state.
-- Global navigation: dark translucent bar, text identity at left, active page marked by a 1px white underline. Contact actions live in the footer rather than being duplicated in the header.
+- Global navigation: floating light glass capsule, dark text identity at left, active page marked by a soft inset capsule. Contact actions live in the footer. Chapter navigation uses a subtle inset highlight for its active location.
 - General-page footer: one compact row with “Let’s talk,” Email, and LinkedIn only, aligned to the same inner edge as the shared navigation on a distinct `#E8E8ED` gray surface.
 - Case-study metadata: three consistent fields—Role, Timeline, Tools.
 - Project taxonomy order: Platform → Design Expertise → Specialization.
 
 ### Homepage typography and interactions
 
-- User-confirmed direction (2026-10-20): an Apple/iOS-inspired image collage with polished native-window details and loose scrapbook/hand-drawn accents. Keep the original black navigation. Use minimal text; express skills through images. The preceding white-navigation/unboxed-type proposal is superseded.
+- User-confirmed direction (2026-10-20): an Apple/iOS-inspired image collage with polished native-window details and loose scrapbook/hand-drawn accents. The later 2026-12-15 approval replaces the black navigation with the shared glass capsule. Use minimal text; express skills through images. The preceding white-navigation/unboxed-type proposal is superseded.
 - Current implementation, awaiting visual acceptance: a Notes-style introduction overlapping the real studio photograph, a portrait contact widget linking directly to LinkedIn, separate school stickers, a Starry Night painting print, a user-provided Screen Time snapshot and a compact Projects window. Composition and placements are AI proposals based on the four user-supplied collage references, not a replica.
 - Reuse the user's existing `about/studio/design-desk.jpg`, profile and watercolor photos. The studio stays on its full photograph. Tool logos identify creative tools; they do not imply that the physical painting was made in Adobe.
 - Keep the approved main introduction. Remove extra group headings, biographical subtitles and tool descriptions. Small functional window labels, school disciplines and link labels remain.
-- Tool dock icons are noninteractive, with the exact names Figma, Adobe, Claude and Codex revealed on hover or keyboard focus. Clicking does not switch images, labels or state. GSAP provides staggered window entrances, a drawn underline and restrained movement. Pause stops idle motion and videos; reduced motion skips GSAP and autoplay. No Liquid Glass.
+- Tool dock icons are noninteractive, with the exact names Figma, Adobe, Claude and Codex revealed on hover or keyboard focus. Clicking does not switch images, labels or state. GSAP provides staggered window entrances, a drawn underline and restrained movement. Reduced motion skips GSAP and autoplay; videos pause offscreen and when the page is hidden. The 2026-12-15 shared glass treatment applies to the desktop chrome.
 - Desktop and narrow-phone collage layouts fit a normal viewport; exceptionally short viewports may scroll. Keep links keyboard-accessible, photographs visible without animation and no horizontal overflow.
 - Homepage Will and OLI links both open About at My Path. Preserve the project demos inside devices on transparent project stages below the hero. Project links navigate directly; remove the blue card outline on click, with a restrained charcoal outline reserved for keyboard focus.
 - Selected work keywords sit directly below each description and above Explore project, aligned to the copy column. Keep device stages free of badges and use the recovered lower space to shorten cards.
