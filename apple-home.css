@@ -331,6 +331,7 @@ html.direct-entry .hero-search { visibility: hidden; opacity: 0; }
 .projects-window h2 { margin: 0; font-size: 10px; font-weight: 500; }
 .mini-projects { display: flex; justify-content: space-between; gap: 7px; padding: 17px 17px 4px; margin: 0; list-style: none; }
 .mini-projects a { display: grid; justify-items: center; gap: 5px; font-size: 9px; color: #797980; }
+.mini-projects a[href="/projects/kb-tutor"] span { max-width: 54px; text-align: center; }
 .mini-projects img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; transition: transform .3s; }
 .mini-projects a:hover img { transform: translateY(-4px); }
 .projects-window > .collage-link { margin: 2px 17px 6px; font-size: 10px; }
@@ -682,6 +683,7 @@ html.direct-entry .hero-search { visibility: hidden; opacity: 0; }
   .project-feature-link { padding: 30px 0; }
   .feature-copy { padding: 0 24px; }
   .feature-copy h3 { font-size: clamp(30px, 8vw, 39px); }
+  .project-kb .feature-copy h3 { font-size: clamp(24px, 6.6vw, 39px); white-space: nowrap; }
   .project-bumble .feature-copy h3 { font-size: clamp(22px, 6.7vw, 39px); white-space: nowrap; }
   .feature-copy p { margin-top: 14px; font-size: 17px; }
   .feature-cta { margin-top: 20px; }

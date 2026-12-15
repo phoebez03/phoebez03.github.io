@@ -1781,7 +1781,7 @@
 
     const storyNav = document.createElement('nav');
     storyNav.className = 'case-anchor-nav kb-story-nav';
-    storyNav.setAttribute('aria-label', 'KB Tutor case study chapters');
+    storyNav.setAttribute('aria-label', 'CTAG-KB case study chapters');
     storyNav.innerHTML = `
       <a class="is-current" href="#problem" aria-current="location">Problem</a>
       <a href="#research">Research</a>
@@ -1866,20 +1866,20 @@
               <article class="kb-prototype-card" role="listitem">
                 <div><span>Step 01</span><h3>Design in Figma</h3><p>Translate the flow into clear student and teacher interfaces.</p></div>
                 <div class="kb-prototype-stack" aria-label="Two overlapping low-fidelity Figma prototype boards">
-                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open low-fidelity Figma exploration 01" style="--stack-i:0" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-mvp-01-overview.png" data-kb-caption="Low-fidelity Figma prototype board · Exploration 01"><img src="/projects/kb-tutor/process/kb-tutor-mvp-01-overview.png" alt="Low-fidelity Figma screens exploring the KB Tutor learning flow" loading="lazy"></button>
-                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open low-fidelity Figma exploration 02" style="--stack-i:1" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-mvp-01-overview-v2.png" data-kb-caption="Low-fidelity Figma prototype board · Exploration 02"><img src="/projects/kb-tutor/process/kb-tutor-mvp-01-overview-v2.png" alt="Second low-fidelity Figma screen set for KB Tutor" loading="lazy"></button>
+                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open low-fidelity Figma exploration 01" style="--stack-i:0" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-mvp-01-overview.png" data-kb-caption="Low-fidelity Figma prototype board · Exploration 01"><img src="/projects/kb-tutor/process/kb-tutor-mvp-01-overview.png" alt="Low-fidelity Figma screens exploring the CTAG-KB learning flow" loading="lazy"></button>
+                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open low-fidelity Figma exploration 02" style="--stack-i:1" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-mvp-01-overview-v2.png" data-kb-caption="Low-fidelity Figma prototype board · Exploration 02"><img src="/projects/kb-tutor/process/kb-tutor-mvp-01-overview-v2.png" alt="Second low-fidelity Figma screen set for CTAG-KB" loading="lazy"></button>
                 </div>
               </article>
               <article class="kb-prototype-card" role="listitem">
                 <div><span>Step 02</span><h3>Build the design system</h3><p>Create reusable patterns so five MVPs could evolve without losing consistency.</p></div>
-                <button class="kb-prototype-single kb-zoomable" type="button" aria-label="Open the KB Tutor design-system image" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-mvp-02-color-tokens.png" data-kb-caption="KB Tutor design system · Color tokens"><img src="/projects/kb-tutor/process/kb-tutor-mvp-02-color-tokens.png" alt="KB Tutor design-system documentation showing reusable color tokens" loading="lazy"></button>
+                <button class="kb-prototype-single kb-zoomable" type="button" aria-label="Open the CTAG-KB design-system image" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-mvp-02-color-tokens.png" data-kb-caption="CTAG-KB design system · Color tokens"><img src="/projects/kb-tutor/process/kb-tutor-mvp-02-color-tokens.png" alt="CTAG-KB design-system documentation showing reusable color tokens" loading="lazy"></button>
               </article>
               <article class="kb-prototype-card" role="listitem">
                 <div><span>Step 03</span><h3>Create working prototypes</h3><p>Use functional prototypes to test behavior and clarify implementation with developers.</p></div>
                 <div class="kb-prototype-stack is-three" aria-label="Three overlapping working prototype versions">
-                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open working prototype version 01" style="--stack-i:0" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-working-prototype-v1.png" data-kb-caption="Working prototype · Version 01"><img src="/projects/kb-tutor/process/kb-tutor-working-prototype-v1.png" alt="First working prototype of the KB Tutor dashboard" loading="lazy"></button>
-                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open working prototype version 02" style="--stack-i:1" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-working-prototype-v2.png" data-kb-caption="Working prototype · Version 02"><img src="/projects/kb-tutor/process/kb-tutor-working-prototype-v2.png" alt="Second working prototype of the KB Tutor dashboard" loading="lazy"></button>
-                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open working prototype version 03" style="--stack-i:2" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-working-prototype-v3.png" data-kb-caption="Working prototype · Version 03"><img src="/projects/kb-tutor/process/kb-tutor-working-prototype-v3.png" alt="Working prototype of the KB Tutor mock-exam setup" loading="lazy"></button>
+                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open working prototype version 01" style="--stack-i:0" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-working-prototype-v1.png" data-kb-caption="Working prototype · Version 01"><img src="/projects/kb-tutor/process/kb-tutor-working-prototype-v1.png" alt="First working prototype of the CTAG-KB dashboard" loading="lazy"></button>
+                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open working prototype version 02" style="--stack-i:1" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-working-prototype-v2.png" data-kb-caption="Working prototype · Version 02"><img src="/projects/kb-tutor/process/kb-tutor-working-prototype-v2.png" alt="Second working prototype of the CTAG-KB dashboard" loading="lazy"></button>
+                  <button class="kb-stack-shot kb-zoomable" type="button" aria-label="Open working prototype version 03" style="--stack-i:2" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-working-prototype-v3.png" data-kb-caption="Working prototype · Version 03"><img src="/projects/kb-tutor/process/kb-tutor-working-prototype-v3.png" alt="Working prototype of the CTAG-KB mock-exam setup" loading="lazy"></button>
                 </div>
               </article>
             </div>
@@ -1897,7 +1897,7 @@
             <div class="kb-test-stat"><strong data-kb-count="103">103</strong><span>students tested</span></div>
             <div class="kb-test-stat"><strong data-kb-count="3634">3,634</strong><span>attempts analyzed</span></div>
           </div>
-          <figure class="kb-test-team-photo"><img src="/projects/kb-tutor/process/kb-tutor-decision-classroom.png" alt="KB Tutor team with a biology teacher in the classroom" loading="lazy"><figcaption>Our team in the classroom with a biology teacher.</figcaption></figure>
+          <figure class="kb-test-team-photo"><img src="/projects/kb-tutor/process/kb-tutor-decision-classroom.png" alt="CTAG-KB team with a biology teacher in the classroom" loading="lazy"><figcaption>Our team in the classroom with a biology teacher.</figcaption></figure>
         </div>
         <div class="kb-test-findings">
           <article class="kb-test-story kb-test-review kb-story-reveal" aria-labelledby="kb-test-review-heading">
@@ -2408,7 +2408,7 @@
     const productDemo = page.querySelector('.case-meta > a');
     if (productDemo) {
       setTextIfNeeded(productDemo, 'Visit product website ↗');
-      productDemo.setAttribute('aria-label', 'Visit the KB Tutor product website');
+      productDemo.setAttribute('aria-label', 'Visit the CTAG-KB product website');
     }
 
     const browserChrome = page.querySelector('.case-browser-chrome');
@@ -2439,7 +2439,7 @@
 
         const carousel = document.createElement('div');
         carousel.className = 'kb-highlight-carousel';
-        carousel.setAttribute('aria-label', 'KB Tutor product highlights');
+        carousel.setAttribute('aria-label', 'CTAG-KB product highlights');
 
         const track = document.createElement('div');
         track.className = 'kb-highlight-track';
@@ -2548,13 +2548,13 @@
         ],
         [
           '/projects/kb-tutor/process/kb-tutor-mvp-01-overview-v2.png',
-          'Low-fidelity wireframes exploring the KB Tutor experience',
+          'Low-fidelity wireframes exploring the CTAG-KB experience',
           'Shape the Experience',
           'I used low-fidelity wireframes to explore layout, hierarchy, and user flow before investing in visual design.',
         ],
         [
           '/projects/kb-tutor/process/kb-tutor-mvp-01-ai-prototype.png',
-          'Medium-fidelity KB Tutor interaction prototype',
+          'Medium-fidelity CTAG-KB interaction prototype',
           'AI prototype the interaction, not the polish',
           'I used Figma Make to quickly explore interactions and bring the structure to medium fidelity. AI accelerated prototyping, but often generated unnecessary content, reinforcing that more UI isn’t better UI. I used AI to test interaction ideas, not make design decisions for me.',
         ],
@@ -2567,7 +2567,7 @@
         ],
         [
           '/projects/kb-tutor/process/kb-tutor-mvp-02-color-tokens.png',
-          'KB Tutor color-token documentation',
+          'CTAG-KB color-token documentation',
           'Reusable color system',
         ],
       ],
@@ -2603,7 +2603,7 @@
       [
         [
           '/projects/kb-tutor/process/kb-tutor-mvp-05-presentation.jpg',
-          'Presenting the deployed KB Tutor product in a classroom',
+          'Presenting the deployed CTAG-KB product in a classroom',
           'Classroom deployment',
         ],
       ],
@@ -3197,7 +3197,7 @@
         const isKbTutorDecision = block.closest('.kb-tutor-refined');
         const usesDedicatedDecisionReveal = block.closest('.kb-tutor-refined, .bumble-refined, .impress-refined');
 
-        // KB Tutor uses a dedicated IntersectionObserver reveal so the effect is
+        // CTAG-KB uses a dedicated IntersectionObserver reveal so the effect is
         // visible and deterministic even when ScrollTrigger refreshes late.
         if (usesDedicatedDecisionReveal || block.closest('.pagelens-story-v2')) return;
 
