@@ -1793,7 +1793,7 @@
 
     const hero = page.querySelector('.case-hero');
     const problem = page.querySelector('.problem-section');
-    const impact = page.querySelector('.impact-band');
+    const impact = page.querySelector('.kb-impact-simple');
     const nextProject = page.querySelector('.case-next');
     if (!hero || !problem || !impact || !nextProject) return;
 
@@ -1828,7 +1828,8 @@
         <span>Contents</span>
       </button>
       <div class="case-chapter-links" id="case-chapter-links">
-        <a class="is-current" href="#problem" aria-current="location"><span>Problem</span></a>
+        <a class="is-current" href="#impact" aria-current="location"><span>Impact</span></a>
+        <a href="#problem"><span>Problem</span></a>
         <a href="#research"><span>Research</span></a>
         <a href="#design"><span>Design</span></a>
         <a href="#test"><span>Test</span></a>
@@ -2096,9 +2097,7 @@
         </ul>
       </section>`;
 
-    impact.remove();
-    hero.after(storyNav);
-    storyNav.after(problem);
+    hero.after(storyNav, impact, problem);
     problem.after(...Array.from(story.children));
     page.querySelectorAll('.kb-iterate img').forEach((image) => { image.loading = 'eager'; });
     storyNav.addEventListener('click', (event) => {
@@ -2291,15 +2290,17 @@
       compareRange.addEventListener('input', updateCompare);
       updateCompare();
     }
-    const animateWhenVisible = (element, animate) => {
+    const animateWhenVisible = (element, animate, rootMargin = '0px 0px -10% 0px') => {
       if (!element || !window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
       const observer = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
         animate();
-      }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+      }, { threshold: 0.2, rootMargin });
       observer.observe(element);
     };
+    const impactMetrics = impact.querySelector('.kb-impact-metrics');
+    animateWhenVisible(impactMetrics, () => animateKbImpact(impactMetrics), '0px');
     const testScene = page.querySelector('.kb-test-scene');
     const testNumbers = [...page.querySelectorAll('.kb-test-stat [data-kb-count]')];
     animateWhenVisible(testScene, () => {
@@ -2512,11 +2513,6 @@
         showcase.after(carousel);
       }
     }
-
-    const impactHeading = page.querySelector('#impact-heading');
-    setTextIfNeeded(impactHeading, 'Evidence from a live classroom.');
-    const impactLabel = impactHeading?.closest('.impact-band')?.querySelector('.case-section-label');
-    if (impactLabel?.textContent.trim().toLowerCase() === 'the impact') impactLabel.remove();
 
     const problemSection = page.querySelector('.problem-section');
     const problemGrid = problemSection?.querySelector('.problem-grid');
@@ -2882,6 +2878,34 @@
         window.location.assign('/ai-design/');
       });
     }
+  }
+
+  function animateKbImpact(metrics) {
+    if (motionPreference.matches) return;
+    const finish = () => timeline.progress(1);
+    const timeline = window.gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      onComplete: () => motionPreference.removeEventListener('change', finish),
+    });
+    motionPreference.addEventListener('change', finish, { once: true });
+    timeline.from(metrics.querySelectorAll('.kb-impact-value'), {
+      y: 8, opacity: 0, duration: .55, stagger: .2, clearProps: clearMotionStyles,
+    }, 0);
+    // Keep the accessible result fixed and update only the existing text nodes.
+    metrics.querySelectorAll('[data-count-from]').forEach((counter, index) => {
+      const text = counter.firstChild;
+      const result = text.nodeValue;
+      const count = { value: Number(counter.dataset.countFrom) };
+      text.nodeValue = Math.round(count.value);
+      timeline.to(count, {
+        value: Number(result),
+        duration: 1.35,
+        onUpdate: () => { text.nodeValue = Math.round(count.value); },
+      }, .12 + index * .2);
+    });
+    timeline.from(metrics.querySelector('.kb-impact-plus'), {
+      y: 5, opacity: 0, duration: .38, clearProps: clearMotionStyles,
+    }, 1.12);
   }
 
   function mountMotionSystem(force = false) {
@@ -3456,7 +3480,7 @@
       const scheduleAlignment = () => window.setTimeout(alignInitialProblem, 0);
       if (document.readyState === 'complete') scheduleAlignment();
       else window.addEventListener('load', scheduleAlignment, { once: true });
-    } else if (window.location.pathname.startsWith('/projects/kb-tutor') && /^#(?:kb-(?:student|saq|teacher)-solution|kb-saq-finding-heading|research|design|test|solution|iterate|reflection)$/.test(initialKbHash)) {
+    } else if (window.location.pathname.startsWith('/projects/kb-tutor') && /^#(?:kb-(?:student|saq|teacher)-solution|kb-saq-finding-heading|impact|research|design|test|solution|iterate|reflection)$/.test(initialKbHash)) {
       const alignInitialSection = () => {
         const target = document.getElementById(initialKbHash.slice(1));
         if (!target) return;
