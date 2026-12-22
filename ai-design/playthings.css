@@ -1,0 +1,99 @@
+/* Move a lens over the original screenshot, independent of the link. */
+#ai-design .artwork:has(.loupe) { touch-action: pan-y pinch-zoom; }
+.loupe {
+  --diameter: clamp(118px, 16vw, 198px);
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: #0a0611;
+  box-shadow: 0 9px 28px #0007, 0 1px 3px #0006, 0 0 0 1px #9dcfff99;
+  transition: opacity 140ms ease;
+}
+.loupe.visible { opacity: 1; }
+.loupe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #fff9;
+  border-radius: inherit;
+  box-shadow: inset 1px 3px 3px #ffffff6e, inset -1px -2px 5px #b4ceff66, inset 0 0 0 5px #eef6ff24;
+  background: linear-gradient(147deg, #fff6, #fff0 24% 76%, #d2f4ff29);
+}
+.loupe img { position: absolute; top: 0; left: 0; max-width: none; }
+#ai-design .artwork:has(.loupe.visible) { cursor: zoom-in; }
+
+
+.bouquet, .foam, .bubbles {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.bouquet {
+  grid-column: 9 / -1;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 25%;
+}
+@media (min-width: 641px) {
+  .gallery:has(.bouquet:not([hidden])) #impressionism { grid-column: 1 / 9; }
+  .gallery:has(.bouquet:not([hidden])) #impressionism .artwork { aspect-ratio: 1.78; }
+}
+@media (max-width: 640px) {
+  .bouquet {
+    grid-column: 1;
+    justify-self: center;
+    width: min(100%, 420px);
+    aspect-ratio: 1.86;
+    margin-bottom: -42px;
+  }
+}
+
+.foam {
+  width: 100%;
+  height: clamp(102px, 15vw, 210px);
+}
+.playground-page:has(.foam:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(215px, 24vw, 360px);
+  pointer-events: none;
+  background: linear-gradient(transparent, #e5effba1);
+}
+.playground-page:has(.foam:not([hidden])) .gallery {
+  margin-bottom: clamp(34px, 4.5vw, 64px);
+}
+.bubble-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.playground-page .demo-toggle, .playground-page .site-footer {
+  z-index: 3;
+}
+.playground-page .site-footer { position: relative; }
+.playground-page:has(.foam:not([hidden])) .site-footer {
+  background: transparent;
+}
+#impressionism .artwork { cursor: crosshair; }
+.playground-page.bubble-target { cursor: pointer; }
+.playground-page .piece-heading, .playground-page .piece p, .playground-intro p {
+  position: relative;
+  z-index: 3;
+  cursor: text;
+}
+.playground-page .foam:focus-visible { outline-offset: -5px; }
+.bouquet[hidden], .foam[hidden] { display: none; }
