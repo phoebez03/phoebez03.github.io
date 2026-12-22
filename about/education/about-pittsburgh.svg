@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 310" preserveAspectRatio="none">
+  <title>Pittsburgh skyline and suspension bridges over the Allegheny</title>
+  <defs>
+    <pattern id="office" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M2 1v4M5 1v4" stroke="#668aa7" stroke-width="1"/></pattern>
+    <pattern id="rails" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M2 0v6" stroke="#63819a" stroke-width="1.4"/></pattern>
+    <g id="bridge">
+      <path fill="#e8f1f6" d="M-18 230h492v12H-18Z"/>
+      <path fill="url(#rails)" d="M-18 222h492v8H-18Z"/>
+      <g stroke-width="1.15">
+        <path d="M-3 204v18m13-21v21m13-26v26m13-34v34m13-46v46m13-61v61m13-81v81m13-104v104m29-107v107m13-87v87m13-70v70m13-57v57m13-47v47m13-39v39m13-33v33m13-28v28m13-25v25m13-23v23m13-22v22m13-23v23m13-25v25m13-28v28m13-33v33m13-39v39m13-47v47m13-57v57m13-70v70m13-87v87m13-107v107m29-104v104m13-81v81m13-61v61m13-46v46m13-34v34m13-26v26m13-21v21"/>
+      </g>
+      <path stroke-width="4.8" d="M-21 207Q52 206 102 96q133 206 264 0 47 109 105 109"/>
+      <path stroke="#f0da9f" stroke-width="2.3" d="M-21 207Q52 206 102 96q133 206 264 0 47 109 105 109"/>
+      <path fill="#f1e4bf" d="M94 230 96 87h13l2 143Zm263 0 2-143h13l2 143Z"/>
+      <path d="M92 97h20m-20-5h20m-15 15h11m-6 4v108M355 97h20m-20-5h20m-15 15h11m-6 4v108M88 243l-4 18h37l-4-18m234 0-4 18h37l-4-18"/>
+      <path stroke-width="1" d="M-10 239h474m-473-6h475M89 254h25m241 0h25"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#5d7f9d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <path opacity=".58" d="M-8 140q45-26 103 4l47-13 28 2 71-25 88 24 59-4 86 29 179-10m153 13 120-27 94 8 65-18 62 5 97-24 65 16 72-16 65 8"/>
+    <path fill="#dae7f0" opacity=".65" d="M-12 232v-88h39v32h30v-51h31v52h34v-36h55V95h26v54h25v-25h54v12h38V86h46v63h47v-23h55v-19h51v64h56v-20h22v61h49v22Zm826-2v-59h94v-15h55v-36h39v44h22v-20h41V87h39v51h41v-17h33v35h62v-54h27v40h54v33h57v-71h47v126Z"/>
+    <!-- PPG Place spires -->
+    <path fill="#e5eff7" d="M12 204V82l5-34 5 35h8V69l5-42 6 42v14h10l5-35 5 34v122Z"/>
+    <path fill="url(#office)" d="M18 200V92h38v108M142 217V81l21-7 21 7v136M205 227V99h37v128M275 220V46h67v178m-61-178V33h54v13m-43-13V12m32 21V17M377 218V103h34v121"/>
+    <path d="M23 86v119M34 69v134M49 87v111m114-124v114m115-137h63m-65 11h66m-66 80h66"/>
+    <!-- The triangular crown of Fifth Avenue Place and the Steel Tower -->
+    <path fill="#e7eff6" d="M428 211V82l30-48 29 48v131m-29-179V6m-30 76h59m-29-45v165"/>
+    <path fill="url(#office)" d="M433 88h48v129h-48Zm82 119V94h34v114M1072 227V62l45-11 35 15v158m-35-173v164m82 9V88h48v132m-40-132V71h33v17m49 136V61h44v155m-38-155V49h31v12m-25-11V36h20v14m48 180V92h36v135"/>
+    <path d="M-10 215v-44h30v29h34v-15h42m24 28v-33h49v16h38v-30h41v34h25v-30h46v26h53v-29h61v19h23v-14h54v35h40v-14h50m284 22h102v-22h41v-15h43v13h62v-31h28v52h89v-21h86v29h72"/>
+    <path fill="#e8f1f6" d="M474 230h469v12H474Z"/>
+    <path fill="url(#rails)" d="M474 222h469v8H474Z"/>
+    <path d="M474 233h469m-469 6h469"/>
+    <use href="#bridge"/>
+    <use href="#bridge" transform="translate(961 0)"/>
+    <path d="M-9 262h555l78-1m223 0 601 1M22 269h198m-163 7h87m-68 6h35m-16 8h25m-21 6h10m77-17h119m18-10h102m-90 9h51m-41 7h39m-25 7h12m58-19h87m415 0h160m-54 7h37m-31 7h25m60-17h186m-86 8h123m-56 8h34m-33 7h25m23-18h78"/>
+    <path d="M194 43q7-2 11 5 4-10 15-10m-9 22q6-2 9 3 4-7 11-7m974-14q6-1 9 4 4-7 12-7"/>
+  </g>
+</svg>

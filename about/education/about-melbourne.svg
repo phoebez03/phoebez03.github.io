@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 310" preserveAspectRatio="none">
+  <title>Melbourne, Flinders Street Station and the Yarra</title>
+  <defs>
+    <pattern id="windows" width="9" height="11" patternUnits="userSpaceOnUse"><path d="M1 3h4v5H1Z" fill="#a9bed0"/></pattern>
+    <pattern id="floors" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h6" stroke="#6586a2" stroke-width="1"/></pattern>
+    <g id="bay"><path d="M0 0v-57h36V0m-33-3v-29q15-17 30 0v29M4-50h28m-24 3v7m7-7v5m6-5v5m7-7v7M8-3v-26m20 26v-26"/></g>
+    <g id="spokes"><path d="M0-81V81M-81 0H81M-57-57 57 57M-57 57 57-57"/><circle cy="-81" r="3"/><circle cy="81" r="3"/><circle cx="81" r="3"/><circle cx="-81" r="3"/></g>
+  </defs>
+  <g fill="none" stroke="#6285a2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path opacity=".56" fill="#d4e4f0" d="M-8 187h25v-20h37v-51h24v13h43v23h25v-20h48v33h65v-42h35v20h14v55h50v-25h24v-30h28v48h56v-54h37v25h28v28h49v-57h27v64h31v51H-8ZM830 200h82v-34h37v21h34v-71h33v22h21v52h53v-30h24v54h43v-57h39v26h28v-64h40v62h55v39h75v-65h30v-23h23v115H830Z"/>
+    <path fill="url(#windows)" d="M-5 216V94h29v98m10-17V76h28v95M37 75l11-17 14 17M176 198V95h32v98m42-6V66l41 20v100m41 13V97h51v110M999 229V98l36 8v121m68 0v-94h41v92m25-10V89h40v129m-32-129V72h26v17"/>
+    <!-- Eureka Tower, Arts Centre spire -->
+    <path fill="#e8f1f7" d="M393 220V60h10V37h11l8-15h32v197Z"/>
+    <path fill="url(#floors)" d="M400 216V70h23V29h26v187"/>
+    <path d="M422 24v194m-19-159h18m7-32v39m6-39v38m7-38v38m13-10h-31m54 149V123l29-6v88"/>
+    <path d="M1281 235q43-91 45-186 4 109 45 186m-75-12q26-60 30-174 3 118 30 174M1326 49V16m-23 155h46m-41-23h36m-30-23h25m-20-19h14m-41 92h69m-40-100 17 27-30 23 41 23-57 27 67 24m-28-121-15 24 27 23-40 23 57 27-68 24"/>
+    <!-- The station's onion dome, clocks and arched entrance -->
+    <path fill="#edf4f9" d="M-8 251v-60h61v-17h17v-24h11v-17h59v17h11v24h16v17h156v-15h14v-30h29v30h14v15h81v60Z"/>
+    <path fill="#dceaf4" d="M79 133c-8-21 2-40 24-51V68h15v14c21 9 32 30 23 51Z"/>
+    <path d="M97 133q-4-34 13-52 16 19 13 52m-35 0q-7-34 22-52 32 18 23 52M102 68q8-19 17 0m-9-9V38M74 134h72m-72 5h72m-78 11h85m-85 5h85m-98 20h30m51 0h30m-120 9h38m55 0h40m-111-23v11m9-11v11m65-11v11M67 248v-51q43-71 87 0v51M76 248v-49q34-60 69 0v49m-67-48h66m-69 16h70m-60 32v-30m16 30v-30m17 30v-30m17 30v-30"/>
+    <circle cx="110" cy="152" r="12" fill="#edf4f9"/><path d="M110 144v8l6 4"/>
+    <g stroke-width="1.2"><circle cx="86" cy="208" r="4"/><circle cx="98" cy="208" r="4"/><circle cx="110" cy="208" r="4"/><circle cx="122" cy="208" r="4"/><circle cx="134" cy="208" r="4"/></g>
+    <use href="#bay" x="-12" y="250"/><use href="#bay" x="24" y="250"/><use href="#bay" x="161" y="250"/><use href="#bay" x="197" y="250"/><use href="#bay" x="233" y="250"/><use href="#bay" x="269" y="250"/><use href="#bay" x="305" y="250"/><use href="#bay" x="341" y="250"/><use href="#bay" x="377" y="250"/><use href="#bay" x="413" y="250"/>
+    <path d="M163 186h164l9-9h31l11 9h79M337 146l14-27 15 27m-15-27V97m-17 54h35m-35 22h34"/>
+    <circle cx="351" cy="162" r="8"/>
+    <!-- Riverbank and wheel -->
+    <g transform="translate(1062 162) scale(.82)">
+      <circle r="81"/><circle r="74"/><circle r="10"/><use href="#spokes"/><use href="#spokes" transform="rotate(22.5)"/><use href="#spokes" transform="rotate(45)"/><use href="#spokes" transform="rotate(67.5)"/><path d="M-42 98 0 0l42 98m-74 0L0 8l32 90"/>
+    </g>
+    <path fill="#e6f0f6" d="M890 225q311-8 561 2v12l-12 9q-42-26-84-2v16h-14v-16q-62-26-123 0v16h-14v-16q-66-25-131 0v16h-13v-16q-77-27-170-4Z"/>
+    <path d="M898 231q293-10 550 2m-369-9v-19m-5 0h10l-2-12h-6Zm129 16v-19m-5 0h10l-2-12h-6Zm137 20v-18m-5 0h10l-2-12h-6ZM-7 254h494l135 2m242 5h583m-1441 2h216m-142 8h72m-53 7h86m61-7h125m-44 8h98m-75 7h25m529-13h193m-80 9h73m-55 6h37m66-16h194m-77 7h48m-38 7h65m-43 6h15m-215-21h58"/>
+    <path d="M213 48q7-1 11 5 5-10 15-10m-7 25q5-1 8 3 3-6 10-6m962 47q8-3 13 4 4-9 11-9"/>
+  </g>
+</svg>

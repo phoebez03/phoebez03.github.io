@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 310" preserveAspectRatio="none">
+  <title>Shanghai along the Huangpu River</title>
+  <defs>
+    <pattern id="glass" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8M0 4h7" stroke="#799ab5" stroke-width=".75" opacity=".6"/></pattern>
+    <pattern id="shade" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 5h5" stroke="#7091af" stroke-width=".9"/></pattern>
+  </defs>
+  <g stroke="#6586a2" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Distant apartment blocks and harbour -->
+    <path opacity=".55" fill="#dae7ef" d="M-5 181h23v-9h18v26h25v-51h14v-6h22v58h44v-23h23v-26l14-14 15 14v32h7v-57h30v63h22v-31h22v-25h18v49h45v-10h38v44h50v-32h35v12h44v-73h22v52h23v-24h33v57h65v52H-5ZM830 202h64v-16h24v6h47v-36h25v56h28v-46h38v23h45v-16h26v35h70v-31h16v-29h25v48h35v-60h40v51h51v-22h27v31h26v-76h24v139H830Z"/>
+    <!-- Oriental Pearl -->
+    <g fill="#eaf1f7">
+      <path d="M101 256 115 174l2-96h5l4 96 12 82M110 249l7-75 1-95M125 250l-6-76M116 172l4-99"/>
+      <path d="M112 188 77 254h10l29-59m9-9 35 68h-9l-30-62M120 191v62" />
+      <circle cx="119" cy="172" r="22"/><circle cx="119" cy="84" r="15"/>
+      <path d="M97 169q21 6 44 0m-43 6q21 6 42 0m-37-94q17 4 32 0m-30 5q13 4 28 0M116 69l2-27h2l2 27m-3-27V8"/>
+      <circle cx="119" cy="47" r="4"/><path d="M113 107h12m-12 7h12m-12 12h12m-12 9h12m-12 10h12M88 247h62l6 9H83Z"/>
+    </g>
+    <path stroke-width="1" d="M126 155q21 20-8 37m8-34q14 17-3 30m2-116q14 14-2 24M120 15v21M110 196l-21 41M136 212l17 31"/>
+    <!-- Lujiazui towers -->
+    <path fill="url(#glass)" d="M-6 253V103l23-8 16 9v143m-16-149v143M49 239V156l23 6v81M166 243V169h24v79m16-9V111h36v123m-30-123V96h24v15"/>
+    <path fill="#e7f1f9" d="M305 249V100l11-29h50l-11 178Z"/>
+    <path d="M316 72l-3 31 40 1 12-32m-46 6h37l-7 20h-31zm-6 25 12 143m27-141-1 134m-31-130h30m-27 10h25"/>
+    <path fill="url(#shade)" d="M306 108h44v132h-42Z"/>
+    <path fill="#e9f0f6" d="M390 246V139h6v-17h5v-16h4V93h5V78h5V61h7v17h5v15h5v13h4v16h5v17h6v107Z"/>
+    <path d="M418 62V43m-8 51h17m-21 13h24m-29 16h35m-41 16h46m-23-76v177m-11-126-4 122m25-120 4 120"/>
+    <path fill="url(#glass)" d="M469 249Q463 153 490 39q15-14 43-13c-21 76-7 132 1 221Z"/>
+    <path d="M490 39q19 10 39 2m-59 181Q529 130 526 33m-57 148q34-63 39-137M499 39q12-4 24-7"/>
+    <!-- Bund clock tower and customs houses -->
+    <path fill="#eef4f8" d="M1021 256v-44h65v-23h65v27h58v-10h35v-17h26v-53h5v-17h8V99l9-11 9 11v20h8v17h5v53h44v21h81v47Z"/>
+    <path d="M1292 88V70m-10 35h20m-25 15h31m-43 17h53m-49 35h45m-70 18h113m-116 13h117m-116 6h115m-116 30h120m-304-19h153m-128-21h70m-59-10q26-50 53 0m-26-24v-10"/>
+    <circle cx="1292" cy="154" r="12"/><path d="M1292 146v8l6 2M1276 213v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23m8-23v23"/>
+    <path fill="url(#glass)" d="M1373 254V135h52v119m-45-119v-12h37v12m-28-12v-9h17v9m-9-10V80M1170 212v-41h26v41"/>
+    <path fill="#e6eff6" d="M-6 258v-26h32v-11h49v36m84-1v-41l28-6 22 8v20h36v-28l51-8v56m55 1v-32h32v12h59v-26l32-10 31 11v25h46v-16h44v35"/>
+    <path d="M-8 258q302-2 562 0l96-1m161 1 258-1 378 1M-4 265h102m35 1h137m54-1h122m533-1h143m39 1h194m24-1h61"/>
+    <path opacity=".72" stroke-width="1.2" d="M24 276h68m9-5h44m-56 9h24m8 3h36m-48 5h28m-45 5h20m7 6h14m20-24h59m31 6h40m13-10h50m71 3h24m-53 7h69m-26 6h47m-64 5h14m47-20h48m-31 8h32m-16 10h12m481-12h69m41-5h174m-48 7h68m-99 7h70m-38 7h34m61-19h77"/>
+    <path d="M214 48q7-2 11 5 4-10 14-10m-9 22q6-2 9 3 4-7 11-7m908 71q7-2 10 4 4-9 14-9m9-9q5-2 9 3 4-6 11-6"/>
+  </g>
+</svg>

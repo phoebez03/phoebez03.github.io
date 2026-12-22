@@ -47,18 +47,15 @@
   const motion = gsap.matchMedia();
   motion.add({ animate: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 901px)' }, (context) => {
     if (!context.conditions.animate) return;
-    // One short introduction; photography and paper settle at different moments.
+    // One short introduction; text and photograph settle at different moments.
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
     intro.addLabel('hello', 0)
       .fromTo('.intro-story > *', { opacity: 0, y: 16 }, {
         opacity: 1, y: 0, duration: 0.65, stagger: 0.09, clearProps: 'opacity,transform'
       }, 'hello')
-      .fromTo('.intro-portrait-print', { opacity: 0, y: 18, rotation: -5, scale: 0.985 }, {
-        opacity: 1, y: 0, rotation: -3, scale: 1, duration: 0.8, clearProps: 'opacity,transform'
-      }, 'hello+=0.15')
-      .fromTo('.intro-note', { opacity: 0, y: 12, rotation: 6 }, {
-        opacity: 1, y: 0, rotation: 3, duration: 0.7, clearProps: 'opacity,transform'
-      }, 'hello+=0.5');
+      .fromTo('.intro-print', { opacity: 0, y: 18, scale: 0.985 }, {
+        opacity: 1, y: 0, scale: 1, duration: 0.8, clearProps: 'opacity,transform'
+      }, 'hello+=0.15');
 
     const pathBoard = document.querySelector('.path-board');
     const stops = [...document.querySelectorAll('.path-stop')];
@@ -67,36 +64,40 @@
     const animatedPathParts = [];
     let pathObserver;
     let pathSequence;
-    const makePinSequence = (stop) => {
+    const makePhotoSequence = (stop) => {
       const photo = stop.querySelector('.path-photo');
-      const pin = stop.querySelector('.board-pin');
+      const tape = stop.querySelector('.travel-tape');
       const facts = stop.querySelector('.path-facts');
       const rotation = Number(gsap.getProperty(photo, 'rotation'));
-      animatedPathParts.push(photo, pin, facts);
+      const parts = [photo, facts];
+      if (tape) parts.push(tape);
+      animatedPathParts.push(...parts);
       stop.dataset.pathState = 'pending';
       const sequence = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' },
         onStart: () => { stop.dataset.pathState = 'placing'; },
-        onComplete: () => { stop.dataset.pathState = 'pinned'; }
+        onComplete: () => { stop.dataset.pathState = 'placed'; }
       });
       sequence.addLabel('place', 0)
-        .set([pin, facts], { opacity: 0 }, 'place')
+        .set(parts.slice(1), { opacity: 0 }, 'place')
         .fromTo(photo, { opacity: 0, y: -24, rotation: rotation - 4, scale: 1.025 },
           { opacity: 1, y: 1, rotation: rotation + 0.6, scale: 1, duration: 0.5 }, 'place')
-        .addLabel('pin', 0.3)
-        .fromTo(pin, { opacity: 0, y: -18, scale: 1.9, rotation: -18 },
-          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.18, ease: 'power2.in' }, 'pin')
-        .to(photo, { y: 0, rotation, duration: 0.3, ease: 'back.out(1.15)' }, 'pin+=0.18')
+        .addLabel('settle', 0.3);
+      if (tape) {
+        sequence.fromTo(tape, { opacity: 0, scaleX: .35 },
+          { opacity: 1, scaleX: 1, duration: 0.24, ease: 'power2.out' }, 'settle');
+      }
+      sequence.to(photo, { y: 0, rotation, duration: 0.3, ease: 'back.out(1.15)' }, 'settle+=0.18')
         .fromTo(facts, { opacity: 0, y: 6 },
-          { opacity: 1, y: 0, duration: 0.35 }, 'pin+=0.2')
-        .set([photo, pin, facts], { clearProps: 'opacity,transform' });
+          { opacity: 1, y: 0, duration: 0.35 }, 'settle+=0.2')
+        .set(parts, { clearProps: 'opacity,transform' });
       pathTimelines.set(stop, sequence);
       return sequence;
     };
-    if (pathBoard && stops.length) {
+    if (pathBoard && stops.length && !pathBoard.closest('.has-globe')) {
       if (context.conditions.wide) {
         pathSequence = gsap.timeline({ paused: true });
         stops.forEach((stop, index) => {
-          const sequence = makePinSequence(stop);
+          const sequence = makePhotoSequence(stop);
           pathSequence.add(sequence, index * 0.44);
           sequence.paused(false);
         });
@@ -112,7 +113,7 @@
         }, { threshold: 0.12 });
         pathObserver.observe(pathBoard);
       } else {
-        stops.forEach(makePinSequence);
+        stops.forEach(makePhotoSequence);
         pathObserver = new IntersectionObserver((entries) => {
           entries.filter(entry => entry.isIntersecting).forEach(entry => {
             pathTimelines.get(entry.target).play();
@@ -164,7 +165,7 @@
       pathSequence?.kill();
       pathTimelines.forEach(sequence => sequence.kill());
       gsap.killTweensOf([...revealItems, ...animatedPathParts, ...threads]);
-      gsap.set(animatedPathParts, { clearProps: 'opacity,transform' });
+      if (animatedPathParts.length) gsap.set(animatedPathParts, { clearProps: 'opacity,transform' });
       gsap.set(threads, { clearProps: 'strokeDasharray,strokeDashoffset' });
       stops.forEach(stop => { delete stop.dataset.pathState; });
       window.removeEventListener('hashchange', revealPathAnchor);

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 310" preserveAspectRatio="none">
+  <title>Los Angeles, the Hollywood Hills and downtown</title>
+  <defs>
+    <pattern id="floors" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h6M1 0v7" stroke="#6689a7" opacity=".68" stroke-width=".9"/></pattern>
+    <g id="palm">
+      <path fill="#e1ecf5" d="M-4 0Q9-94 1-203 5-94 7 0Z"/>
+      <path d="M1-202q-50-38-78 5 28-20 46-13l-9-5q25 5 41 13-54-6-52 60 4-16 12-26l-1-11 3 7q16-26 38-30-39 28-15 70-2-28 15-70 18 20 13 64 13-22 3-48l7 6q-5-13-23-22 35 3 55 40l-4-16 10 9q-8-37-61-33 39-20 79-2-33-39-79 2 16-38 45-48-30-3-45 48-4-47-41-46 27 7 41 46Z"/>
+      <path stroke-width="1" d="M1-202q-20-20-51-13m51 13q-42 8-48 40m48-40q-22 25-18 54m18-54q21 25 16 49m-16-49q46-5 56 25M1-202q36-24 65-11M0-30l5-3m-5-9 5-3m-4-10 4-2m-4-8 4-3m-3-9 3-2m-3-8 3-1"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#6284a0" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity=".6">
+      <path d="M-10 159q34-13 48-9l42-21 16 2 38-22 12 4 62-30 35 7 52-19 43 24 26-1 75 39 80-9 64 29 75-17m127 33 80-31 59 4 76-29 28 5 72-44 37 12 16-2 73 26 41-16 28-19 21 3 50-28 28 7 19-2 69 23 48-8"/>
+      <path d="M-2 186q41-36 86-17l47-5 36-24 58-20 35 2 30-14 40 23 44 10 53 32 49-14 59 3 38 23 54-20M854 181q159-45 205-28 29 1 76-20 79-33 139-18l66-26 32 15 49-6 26 10"/>
+      <circle cx="1194" cy="88" r="44"/>
+    </g>
+    <!-- Hollywood sign, drawn as individual letters along the ridge -->
+    <g transform="translate(1251 122) rotate(-7) scale(.76 .88)" stroke-width="3.8">
+      <path d="M0 0v20M11 0v20M0 10h11m8-6q0-4 6-4t6 4v12q0 4-6 4t-6-4ZM39 0v20h10M56 0v20h10M70 0l6 10 6-10m-6 10v10M88 0l4 20 5-13 4 13 5-20m7 4q0-4 6-4t6 4v12q0 4-6 4t-6-4Zm20 0q0-4 6-4t6 4v12q0 4-6 4t-6-4Zm20-4h6q7 0 7 9t-7 11h-6Z"/>
+    </g>
+    <path fill="#e4eef6" d="M1011 215q66-52 132-45l58-17 42-5 35-11 42 1 25-11 56 4 49-22v145h-439Z"/>
+    <path opacity=".7" d="M1152 198q62-25 121-22 46 4 75-23l35-6 59-15m-238 98q79-42 123-27t116-24"/>
+    <!-- Downtown -->
+    <path fill="#dce9f3" d="M-6 246v-67h40v17h57v-21h30v17h37v-62h26v74h24v-75h28v-29h27v61h35v23h37v-69h40v51h22v-22h43v29h48V89h31v38h46v41h35v38h50v49Z"/>
+    <path fill="url(#floors)" d="M178 240V142h45v102m10 4V89h36v148m22 0V63h46v167m-43-167V49h40v14m-33-14V37h25v12m-12-12V25m43 212V116h27v120m13 0V87q33-16 52-47v200m-3-196V13m-41 69v152m14-159v159m14-170v159m34 13V118h36v119"/>
+    <path fill="#e7f1f7" d="M-8 258v-37l48-18 58 17v14h95v-37h55v25h48v-41h59v27h26v-37h46v46h40v-18h53v32h51v-39h47v68Z"/>
+    <path d="M9 229h64m-57 8h34m146-30h44m-42 8h42m67-25h39m-39 8h39m41-15h33m-33 10h33m-33 10h33M-2 261q327-4 609 1m212-1q365-7 630 0"/>
+    <use href="#palm" transform="translate(92 259) rotate(-6) scale(.93)"/>
+    <use href="#palm" transform="translate(139 259) rotate(6) scale(.63)"/>
+    <use href="#palm" transform="translate(32 260) rotate(3) scale(.38)"/>
+    <use href="#palm" transform="translate(542 258) rotate(-5) scale(.47)"/>
+    <use href="#palm" transform="translate(1157 257) rotate(-7) scale(.51)"/>
+    <use href="#palm" transform="translate(1400 258) rotate(4) scale(.92)"/>
+    <use href="#palm" transform="translate(1345 258) rotate(-4) scale(.41)"/>
+    <path d="M875 258v-34l60-21 46 15 30-10 54 15v35m-169-3v-28h41v30m84-1v-28h25v28m162 2v-30l45-16 55 18v27m-83-3v-21h16v21m-198 22h281m-126 9h82m107-11h70M-3 272h180m-70 10h92m60-10h210m-162 7h78m-29 8h42M176 54q7-2 11 4 3-8 12-8m-4 24q6-1 8 4 3-6 10-6"/>
+  </g>
+</svg>

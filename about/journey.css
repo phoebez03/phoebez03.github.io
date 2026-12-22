@@ -1,0 +1,310 @@
+/* The original scrapbook remains the base layout until the globe is available. */
+.apple-about #my-path.has-globe {
+  --step: 84svh;
+  --inset: 78px;
+  --earth: min(37vw, 55svh, 470px);
+  --print: min(19vw, 30svh, 244px);
+  position: relative;
+  padding: 0;
+  margin-top: var(--inset);
+  height: calc(100svh - var(--inset) + 4 * var(--step));
+  scroll-margin-top: var(--inset);
+}
+.has-globe .journey-anchor[id] {
+  position: absolute;
+  top: calc(var(--stop) * var(--step));
+  scroll-margin-top: var(--inset);
+  width: 1px;
+  height: 1px;
+}
+.has-globe:has(#will-education:target) .path-melbourne .journey-entry strong,
+.has-globe:has(#oli-experience:target) .path-pittsburgh .journey-entry strong {
+  color: #176ba4;
+  text-decoration: underline #c3d9e7;
+  text-underline-offset: 5px;
+}
+.journey-stage {
+  height: calc(100svh - var(--inset));
+  position: sticky;
+  top: var(--inset);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-block: clamp(10px, 2svh, 26px) clamp(25px, 6svh, 76px);
+}
+.has-globe .path-title { margin: 0; }
+.has-globe .path-board {
+  display: grid;
+  grid-template-columns: 1fr var(--earth) 1fr;
+  align-items: center;
+  gap: 0 3%;
+  padding: 0;
+  min-height: 0;
+}
+.has-globe .path-board::before, .has-globe .path-thread { display: none; }
+.journey-earth {
+  position: relative;
+  grid-area: 1/2;
+  width: var(--earth);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.journey-earth::before {
+  content: "";
+  position: absolute;
+  width: 76%;
+  height: 7%;
+  top: 102%;
+  left: 12%;
+  background: radial-gradient(ellipse, #12274038, #23395112 44%, transparent 72%);
+  filter: blur(5px);
+}
+.journey-earth canvas, .journey-earth svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.journey-earth canvas { border-radius: 50%; background: #eff5fa; }
+.journey-earth svg { overflow: visible; filter: drop-shadow(0 1px 2px #10243f88); }
+.has-globe .path-stop { display: contents; }
+.has-globe .path-photo, .has-globe .path-facts {
+  grid-area: 1/1;
+  margin: 0;
+  justify-self: center;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 15px;
+  transition: opacity .18s ease, translate .35s ease;
+}
+.has-globe .path-photo {
+  width: var(--print);
+  transform-origin: center;
+}
+.has-globe .path-photo img { height: calc(var(--print) * 1.1); }
+.has-globe .path-pittsburgh .path-photo img { height: calc(var(--print) * .85); object-position: 56% center; }
+.has-globe .path-photo figcaption { font-size: min(27px, calc(var(--print) * .143)); }
+.has-globe .path-pittsburgh .path-photo figcaption {
+  font-size: min(25px, calc(var(--print) * .116));
+}
+.has-globe .path-facts { grid-area: 1/3; justify-self: start; padding: 0; }
+.has-globe .path-stop.is-current > * {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+  transition: opacity .32s .12s, translate .45s .1s cubic-bezier(.2,.75,.25,1);
+}
+.has-globe .is-current .path-facts { transition-delay: .18s; }
+.journey-country { color: #5c6978; font-size: 14px; margin-bottom: 3px; }
+.journey-city { margin: 0 0 clamp(16px, 3.2svh, 32px); font-size: clamp(26px, 2.7vw, 35px); letter-spacing: -.045em; line-height: 1.15; font-weight: 600; }
+.path-shanghai .journey-city { margin-bottom: 0; }
+.about-path:not(.has-globe) .journey-city { font-size: 18px; margin: 0 0 12px; }
+.has-globe .path-affiliation { display: flex; gap: 11px; padding-bottom: 18px; }
+.has-globe .path-affiliation:last-child { padding: 0; }
+.has-globe .path-affiliation img { width: 32px; height: 32px; }
+.has-globe .path-affiliation strong { font-size: clamp(14px, 1.15vw, 16px); color: var(--ink); font-weight: 600; }
+.has-globe .path-affiliation p { font-size: clamp(13px, 1vw, 14px); color: #62656d; }
+.journey-track {
+  position: relative;
+  width: min(96%, 894px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  user-select: none;
+  touch-action: pan-y;
+}
+.journey-scale {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 10% auto;
+  height: 28px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.journey-scale i { width: 1px; height: 9px; background: #cdd2d8; }
+.journey-scale i:nth-child(5n+1) { height: 14px; background: #98a3af; }
+.journey-scale i:nth-child(20n+1) { height: 19px; background: #606972; }
+.journey-scale::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: var(--progress, 0%);
+  transform: translateX(-50%);
+  width: 3px;
+  height: 28px;
+  border-radius: 3px;
+  background: #ce4439;
+}
+.apple-about .journey-track button {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 35px 0 9px;
+  color: #58616f;
+  font-size: 14px;
+  letter-spacing: -.02em;
+  width: 20%;
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.journey-track button[aria-current], .journey-track button:hover { color: var(--ink); font-weight: 600; }
+.journey-track button:focus-visible { outline: 2px solid var(--blue); outline-offset: -1px; }
+@media (max-width: 950px) {
+  .has-globe .path-affiliation { gap: 7px; padding-bottom: 13px; }
+  .has-globe .path-affiliation img { width: 25px; height: 25px; }
+  .has-globe .path-affiliation strong { font-size: 13px; }
+  .has-globe .path-affiliation p { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .apple-about #my-path.has-globe {
+    --earth: min(68vw, 36svh, 330px);
+    --print: min(33vw, 18svh, 180px);
+    --inset: 64px;
+  }
+  .journey-stage { padding-block: 12px 3svh; }
+  .has-globe .path-board { grid-template-columns: 40% 56%; grid-template-rows: var(--earth) auto; align-content: space-evenly; gap: 3svh 4%; }
+  .journey-earth { grid-area: 1/1/2/-1; }
+  .has-globe .path-photo { grid-area: 2/1; }
+  .has-globe .path-facts { grid-area: 2/2; }
+  .has-globe .path-photo figcaption { font-size: min(21px, calc(var(--print) * .138)); }
+  .journey-city { font-size: 23px; margin-bottom: 12px; }
+  .journey-country { font-size: 12px; }
+  .journey-track { width: 100%; }
+  .apple-about .journey-track button { font-size: clamp(10px, 3vw, 13px); }
+  .journey-scale i:nth-child(even) { visibility: hidden; }
+}
+@media (max-width: 760px) and (max-height: 790px) {
+  .apple-about #my-path.has-globe { --earth: min(56vw, 29svh); }
+  .has-globe .path-affiliation { padding-bottom: 9px; }
+  .has-globe .path-affiliation strong { margin-bottom: 2px; }
+  .journey-stage { padding-block: 6px 10px; }
+  .has-globe .path-board { row-gap: 13px; }
+}
+
+@media (max-width: 760px) and (max-height: 690px) {
+  .apple-about #my-path.has-globe { --earth: min(52vw, 26svh); }
+  .has-globe .path-affiliation img { width: 21px; height: 21px; }
+  .has-globe .path-affiliation p { line-height: 1.3; }
+}
+
+/* Each stop owns its horizon. Put it in the globe's row so that compact
+   layouts keep the skyline clear of the photo and school names below. */
+.has-globe .path-stop::before {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1 / 2 / -1;
+  z-index: -1;
+  pointer-events: none;
+  width: min(100vw, 1840px);
+  height: min(22vw, 44svh, 390px);
+  left: 50%;
+  bottom: 1%;
+  background: var(--skyline) center bottom / 100% 100% no-repeat;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity .25s ease, transform .44s ease;
+  mask-image: linear-gradient(90deg, #000 0% 29%, #0008 36%, transparent 49% 51%, #0007 64%, #000 92%),
+    radial-gradient(ellipse 20% 82% at 77% 18%, transparent 48%, #0001 68%, #000 100%);
+  mask-composite: intersect;
+}
+.path-shanghai { --skyline: url("/about/education/about-shanghai.svg"); }
+.path-melbourne { --skyline: url("/about/education/about-melbourne.svg"); }
+.path-la { --skyline: url("/about/education/about-los-angeles.svg?v=2"); }
+.path-pittsburgh { --skyline: url("/about/education/about-pittsburgh.svg"); }
+.has-globe .path-stop.is-current::before {
+  transform: translate(-50%, 0);
+  opacity: .52;
+  transition: opacity .52s .08s ease, transform .65s cubic-bezier(.22,.68,.3,1);
+}
+@media (min-width: 761px) {
+  .has-globe .path-la::before {
+    mask-image: linear-gradient(90deg, #000 28%, transparent 48% 65%, #0001 81%, #000 87%);
+  }
+}
+@media (max-width: 760px) {
+  .has-globe .path-stop::before {
+    bottom: -6%;
+    height: min(29vw, 95%);
+    mask-image: linear-gradient(90deg, #000 0% 31%, transparent 48% 52%, #000 69%);
+  }
+  .has-globe .path-stop.is-current::before { opacity: .65; }
+}
+
+/* The portrait and globe open the same timeline as the four cities. */
+.journey-stage.is-intro .path-title { visibility: hidden; }
+.journey-stage .about-intro-section {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 clamp(85px, 13svh, 136px);
+  grid-template-columns: 42% 58%;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.journey-stage.is-intro .intro-story { pointer-events: auto; }
+.journey-stage .intro-story, .journey-stage .intro-world {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.journey-stage.is-intro .intro-story, .journey-stage.is-intro .intro-world { opacity: 1; }
+.journey-stage .intro-world { position: relative; height: 100%; }
+.journey-stage .intro-orbit {
+  display: block;
+  position: absolute;
+  width: min(65%, 52svh);
+  aspect-ratio: 1;
+  top: 47%;
+  left: 36%;
+  transform: translate(-50%, -50%);
+}
+.intro-orbit svg { width: 100%; height: 100%; overflow: visible; }
+.journey-stage .intro-print {
+  position: absolute;
+  width: min(42%, 33svh);
+  top: 58%;
+  left: min(78%, calc(36% + 35svh));
+  translate: -50% -50%;
+}
+.journey-stage .intro-description { color: #535e6c; }
+.journey-stage .journey-earth {
+  pointer-events: none;
+  transition: transform .54s cubic-bezier(.22,.72,.24,1);
+}
+.journey-stage.is-intro .journey-earth { transform: var(--opening-pose); }
+.journey-earth svg { transition: opacity .25s; }
+.journey-stage.is-intro .journey-earth svg { opacity: 0; }
+.journey-stage.is-intro .intro-world { transition-delay: .12s; }
+
+@media (max-width: 760px) {
+  .journey-stage .about-intro-section {
+    inset: 0 0 11svh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: clamp(12px, 3.8svh, 40px);
+  }
+  .journey-stage .intro-description {
+    max-width: 490px;
+    font-size: clamp(15px, 2.1svh, 17px);
+    margin-bottom: 1em;
+    line-height: 1.43;
+  }
+  .journey-stage .intro-story h1 { font-size: clamp(32px, 4.7svh, 39px); margin-bottom: .38em; }
+  .journey-stage .intro-world {
+    width: min(100%, 58svh);
+    justify-self: center;
+    container-type: size;
+  }
+  .journey-stage .intro-orbit { width: min(66%, 80cqh); left: 35%; top: 49%; }
+  .journey-stage .intro-print { width: min(43%, 52cqh); top: 56%; left: 77%; }
+  .journey-stage .intro-print figcaption { font-size: clamp(16px, 5vw, 22px); }
+  .apple-about .journey-track button { font-size: clamp(10px, 2.8vw, 13px); }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .journey-stage .about-intro-section { padding-top: 10px; }
+  .journey-stage .intro-description { font-size: 15px; line-height: 1.37; margin-bottom: 10px; }
+}

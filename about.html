@@ -36,9 +36,11 @@
     <meta property="og:image" content="https://phoebez03.github.io/og.png">
     <link rel="preload" href="/about/profile/profile-cambridge.jpg" as="image">
     <link rel="stylesheet" href="/apple-about.css?v=25">
-    <link rel="stylesheet" href="/about-collage.css?v=10">
+    <link rel="stylesheet" href="/about-collage.css?v=19">
     <script defer src="/vendor/gsap.min.js"></script>
-    <script defer src="/apple-about.js?v=10"></script>
+    <link rel="stylesheet" href="/about/journey.css?v=12">
+    <script defer src="/about/journey.js?v=7"></script>
+    <script defer src="/apple-about.js?v=19"></script>
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3"/>
 <link rel="shortcut icon" href="/favicon.ico?v=3"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/>
@@ -63,11 +65,22 @@
           <h1 id="about-title">Hi, I’m Phoebe.</h1>
           <p class="intro-description">I care about the <strong>why behind every design decision</strong>. My background in psychology, education, and HCI means I don’t just design interfaces—I think about the people, systems, and context underneath them.</p>
           <div class="intro-contact"><a href="https://linkedin.com/in/phoebe-zhang-4a6866246" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:phoebezhang90@gmail.com">Email ↗</a></div>
-          <nav class="about-jump-links" aria-label="On this page"><a href="#my-path">My Path <span>↘</span></a><a href="#my-practice">Skill <span>↘</span></a><a href="#hobbies">Offscreen <span>↘</span></a><a href="#paintings">Paintings <span>↘</span></a></nav>
         </div>
-        <div class="intro-collage">
-          <figure class="intro-portrait-print paper-print"><span class="paperclip" aria-hidden="true"></span><img src="/about/profile/profile-cambridge.jpg" alt="Phoebe beside the water in Cambridge" width="1600" height="1200" fetchpriority="high"><figcaption class="handwritten">Cambridge</figcaption></figure>
-          <div class="intro-note paper-note"><p lang="fr" class="handwritten">Croyez en vos rêves, ils sont gratuits</p></div>
+        <div class="intro-world">
+          <div class="intro-orbit" aria-hidden="true">
+            <svg viewBox="0 0 400 400" fill="none">
+              <path d="M-5 188C-20 148 9 67 77 20C118 -8 174 -19 180 3C187 31 111 15 171 -12C219 -33 297 -15 339 28" stroke="#407eaf" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 7"/>
+              <g transform="translate(346 14) rotate(25)" stroke="#2f719d" stroke-width="2" stroke-linejoin="round">
+                <path d="M0 8L55 0L21 35L16 20Z" fill="white"/>
+                <path d="M16 20L55 0L26 24L21 35Z" fill="#9dc9ed"/>
+              </g>
+            </svg>
+          </div>
+          <figure class="intro-print">
+            <span class="travel-tape" aria-hidden="true"></span>
+            <span class="photo-cutout"><img src="/about/profile/profile-cambridge.jpg" alt="Phoebe beside the water in Cambridge" width="1600" height="1200" fetchpriority="high"></span>
+            <figcaption class="handwritten"><span lang="zh-Hans">你好</span> Hi</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -76,23 +89,24 @@
         <div class="path-board">
           <svg class="path-thread" viewBox="0 0 1120 160" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M140 46 Q278 76 420 107"/><path pathLength="1" d="M420 107 Q554 55 700 40"/><path pathLength="1" d="M700 40 Q839 55 980 97"/></svg>
           <article class="path-stop path-shanghai">
-            <figure class="path-photo"><span class="board-pin" aria-hidden="true"></span><img src="/about/education/shanghai-photo.jpg" alt="Phoebe in Shanghai" loading="lazy"><figcaption class="handwritten">Shanghai</figcaption></figure>
-            <div class="path-facts"><p class="handwritten origin-note">Born &amp; raised</p></div>
+            <figure class="path-photo"><span class="travel-tape" aria-hidden="true"></span><span class="photo-cutout"><img src="/about/education/shanghai-photo.jpg" alt="Phoebe in Shanghai" loading="lazy"></span><figcaption class="handwritten">Raised</figcaption></figure>
+            <div class="path-facts"><h3 class="journey-city">Shanghai</h3></div>
           </article>
           <article class="path-stop path-melbourne">
-            <figure class="path-photo"><span class="board-pin" aria-hidden="true"></span><img src="/about/education/unimelb-graduate.jpg" alt="Phoebe at her University of Melbourne graduation" loading="lazy"><figcaption class="handwritten">Melbourne</figcaption></figure>
-            <div class="path-facts">
+            <figure class="path-photo path-polaroid"><img src="/about/education/unimelb-graduate.jpg" alt="Phoebe at her University of Melbourne graduation" loading="lazy"><figcaption class="handwritten">Undergrad</figcaption></figure>
+            <div class="path-facts"><h3 class="journey-city">Melbourne</h3>
               <div class="path-affiliation"><img src="/brand/unimelb-logo.png" alt="" loading="lazy"><p><strong>University of Melbourne</strong><span>B.A. Psychology</span></p></div>
               <div class="path-affiliation" id="will-education"><img src="/about/education/will-education-logo.jpg?v=2" alt="" loading="lazy"><p><strong>Will Education</strong><span>Learning Experience Designer · 3+ years</span></p></div>
+              <div class="path-affiliation"><img src="/brand/unimelb-logo.png" alt="" loading="lazy"><p><strong>Complex Human Data Hub</strong><span>AI UX Researcher</span></p></div>
             </div>
           </article>
           <article class="path-stop path-la">
-            <figure class="path-photo"><span class="board-pin" aria-hidden="true"></span><img src="/about/education/ucla.jpg" alt="Phoebe beside the UCLA Bruin statue" loading="lazy"><figcaption class="handwritten">Los Angeles</figcaption></figure>
-            <div class="path-facts"><div class="path-affiliation"><img src="/about/education/ucla-logo.png" alt="" loading="lazy"><p><strong>UCLA</strong><span>Exchange · Media &amp; Communication</span></p></div></div>
+            <figure class="path-photo"><span class="travel-tape" aria-hidden="true"></span><span class="photo-cutout"><img src="/about/education/ucla.jpg" alt="Phoebe beside the UCLA Bruin statue" loading="lazy"></span><figcaption class="handwritten">Exchange</figcaption></figure>
+            <div class="path-facts"><h3 class="journey-city">Los Angeles</h3><div class="path-affiliation"><img src="/about/education/ucla-logo.png" alt="" loading="lazy"><p><strong>UCLA</strong><span>Exchange · Media &amp; Communication</span></p></div></div>
           </article>
           <article class="path-stop path-pittsburgh">
-            <figure class="path-photo"><span class="board-pin" aria-hidden="true"></span><img src="/about/education/cmu-graduate.jpg" alt="Phoebe at her Carnegie Mellon University graduation" loading="lazy"><figcaption class="handwritten">Pittsburgh</figcaption></figure>
-            <div class="path-facts">
+            <figure class="path-photo path-polaroid"><img src="/about/education/cmu-graduate.jpg" alt="Phoebe at her Carnegie Mellon University graduation" loading="lazy"><figcaption class="handwritten">Master degree</figcaption></figure>
+            <div class="path-facts"><h3 class="journey-city">Pittsburgh</h3>
               <div class="path-affiliation"><img src="/about/education/cmu-logo.png" alt="" loading="lazy"><p><strong>Carnegie Mellon University</strong><span>M.S. Learning Engineering<br>Human-Computer Interaction Institute</span></p></div>
               <div class="path-affiliation"><img src="/about/education/ctag-logo.png" alt="" loading="lazy"><p><strong>CTAG</strong><span>Product Designer Lead</span></p></div>
               <div class="path-affiliation" id="oli-experience"><img src="/about/education/oli-logo.png" alt="" loading="lazy"><p><strong>Open Learning Initiative</strong><span>UX Designer (Accessibility)</span></p></div>
