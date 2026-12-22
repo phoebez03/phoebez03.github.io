@@ -274,6 +274,8 @@ body.painting-view-open { overflow: hidden; }
   isolation: isolate;
   container-type: inline-size;
   aspect-ratio: 100 / 58;
+  max-width: clamp(820px, calc((100svh - 245px) / .58), 1120px);
+  margin-inline: auto;
   color: #285f94;
   text-align: center;
 }
@@ -319,7 +321,13 @@ body.painting-view-open { overflow: hidden; }
 .offscreen-tennis .handwritten { margin-right: 34%; }
 .offscreen-golf { left: 74%; top: 6%; width: 23%; --tilt: 9deg; }
 .offscreen-golf img { aspect-ratio: .64; border-radius: 50%; }
-.offscreen-pickleball { left: 52%; top: 31%; width: 24%; --tilt: -8deg; }
+.offscreen-ping-pong { left: 54%; top: 5%; width: 20.5%; --tilt: 6deg; }
+.offscreen-ping-pong img {
+  height: auto;
+  clip-path: polygon(1% 1%, 39% 0, 53% 1%, 100% 0, 99% 59%, 100% 98%, 79% 99%, 63% 98%, 27% 100%, 0 98%, 1% 35%);
+}
+.offscreen-ping-pong figcaption { position: absolute; bottom: 103%; right: 7%; }
+.offscreen-pickleball { left: 52%; top: 36%; width: 24%; --tilt: -8deg; }
 .offscreen-pickleball img {
   aspect-ratio: 1;
   object-position: center 65%;
@@ -333,7 +341,7 @@ body.painting-view-open { overflow: hidden; }
 .football-fans .handwritten { font-size: clamp(14px, 2.1cqw, 24px); white-space: nowrap; }
 .offscreen-paint { width: 12%; top: 74%; left: 39%; --tilt: 9deg; color: inherit; }
 .offscreen-paint img { mix-blend-mode: multiply; }
-.hobby-collage .tennis-ball {
+.hobby-collage :is(.tennis-ball, .soccer-ball) {
   position: absolute;
   z-index: 6;
   border: 0;
@@ -348,6 +356,18 @@ body.painting-view-open { overflow: hidden; }
   cursor: pointer;
   touch-action: manipulation;
 }
+.hobby-collage .soccer-ball {
+  --size: clamp(32px, 5.5cqw, 62px);
+  left: 3%;
+  top: 76%;
+  font-size: var(--size);
+  line-height: 1;
+}
+.soccer-ball span {
+  display: block;
+  filter: drop-shadow(0 .4cqw .35cqw #18243826);
+  transition: scale .2s;
+}
 .tennis-ball span {
   width: min(100%, var(--size));
   aspect-ratio: 1;
@@ -358,18 +378,21 @@ body.painting-view-open { overflow: hidden; }
   transition: scale .2s;
 }
 .tennis-ball svg { width: 100%; display: block; rotate: var(--angle); fill: none; stroke: ivory; stroke-width: 5; }
-.tennis-ball:disabled { cursor: default; }
-.tennis-ball:enabled:is(:hover, :focus-visible) span { scale: 1.18; }
-.tennis-ball:active span { scale: .86; }
+:is(.tennis-ball, .soccer-ball):disabled { cursor: default; }
+:is(.tennis-ball, .soccer-ball):enabled:is(:hover, :focus-visible) span { scale: 1.18; }
+:is(.tennis-ball, .soccer-ball):active span { scale: .86; }
 .hobby-collage .flyby { pointer-events: none; }
 @media (max-width: 575px) {
-  .hobby-collage { aspect-ratio: 100 / 163; }
+  .hobby-collage { aspect-ratio: 100 / 196; }
   .hobby-collage .handwritten { font-size: 5.6cqw; }
-  .offscreen-football { top: 14%; left: 2%; width: 42%; }
+  .offscreen-football { top: 11.5%; left: 2%; width: 42%; }
   .offscreen-tennis { top: 3%; left: 45%; width: 52%; }
-  .offscreen-golf { top: 59%; left: 4%; width: 36%; --tilt: -8deg; }
-  .offscreen-pickleball { top: 50%; left: 53%; width: 44%; }
-  .football-fans { top: 34%; width: 38%; }
+  .offscreen-golf { top: 48%; left: 4%; width: 36%; --tilt: -8deg; }
+  .offscreen-pickleball { top: 42%; left: 53%; width: 44%; }
+  .football-fans { top: 28%; width: 38%; }
   .football-fans .handwritten { font-size: 4.3cqw; }
-  .offscreen-paint { top: 83%; left: 60%; width: 22%; }
+  .offscreen-ping-pong { top: 73%; left: 48%; width: 48%; }
+  .offscreen-ping-pong figcaption { position: static; }
+  .offscreen-paint { top: 83%; left: 10%; width: 23%; }
+  .hobby-collage .soccer-ball { left: 40%; top: 39%; --size: 9cqw; }
 }

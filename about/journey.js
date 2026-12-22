@@ -153,8 +153,8 @@
     if (active === next) return;
     active = next;
     stage.classList.toggle('is-intro', next === 0);
-    intro.inert = next !== 0;
     stops.forEach((stop, i) => {
+      stop.inert = i !== next;
       stop.classList.toggle('is-current', i === next);
       if (i === next) buttons[i].setAttribute('aria-current', 'step');
       else buttons[i].removeAttribute('aria-current');
@@ -269,11 +269,11 @@
       target.remove();
     });
     section.before(intro);
-    intro.inert = false;
     section.classList.remove('has-globe');
     globe.remove();
     stage.replaceWith(title, board);
     stops.forEach(stop => {
+      stop.inert = false;
       stop.classList.remove('is-current');
       stop.querySelector('.journey-country')?.remove();
     });

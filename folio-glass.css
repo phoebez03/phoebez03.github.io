@@ -31,7 +31,6 @@
   border-color: #ffffffb8;
   box-shadow: 0 2px 6px #263e5410, inset 0 1px #fff;
 }
-.apple-home .global-nav nav a.active::after { display: none; }
 .apple-home .global-nav a:hover { color: #0066cc; }
 .apple-home .global-nav a:focus-visible { outline-offset: 2px; }
 
@@ -177,6 +176,7 @@ html:root body :is(.global-nav, .site-header) nav a {
   border: 1px solid transparent;
   border-radius: 999px;
   line-height: 1.47;
+  text-decoration: none;
   white-space: nowrap;
 }
 html:root body :is(.global-nav, .site-header) nav a.active {
@@ -185,7 +185,8 @@ html:root body :is(.global-nav, .site-header) nav a.active {
   border-color: #ffffffb8;
   box-shadow: 0 2px 6px #263e5410, inset 0 1px #fff;
 }
-html:root body :is(.global-nav, .site-header) nav a.active::after { display: none; }
+/* Legacy case styles draw an underline on hover, including inactive links. */
+html:root body :is(.global-nav, .site-header) nav a::after { content: none; display: none; }
 html:root body :is(.global-nav, .site-header) a:hover { color: #0066cc; }
 html:root body :is(.global-nav, .site-header) a:focus-visible {
   outline: 2px solid #0071e3;

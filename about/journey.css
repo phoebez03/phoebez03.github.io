@@ -97,6 +97,19 @@
 .journey-country { color: #5c6978; font-size: 14px; margin-bottom: 3px; }
 .journey-city { margin: 0 0 clamp(16px, 3.2svh, 32px); font-size: clamp(26px, 2.7vw, 35px); letter-spacing: -.045em; line-height: 1.15; font-weight: 600; }
 .path-shanghai .journey-city { margin-bottom: 0; }
+.painting-start {
+  display: inline-flex;
+  align-items: center;
+  gap: .36em;
+  min-height: 40px;
+  margin-top: 4px;
+  color: #1266a9;
+  font-size: clamp(14px, 1.18vw, 17px);
+  font-weight: 500;
+}
+.painting-start span { transition: translate .2s; }
+.painting-start:is(:hover, :focus-visible) { color: #004c92; }
+.painting-start:is(:hover, :focus-visible) span { translate: 2px 2px; }
 .about-path:not(.has-globe) .journey-city { font-size: 18px; margin: 0 0 12px; }
 .has-globe .path-affiliation { display: flex; gap: 11px; padding-bottom: 18px; }
 .has-globe .path-affiliation:last-child { padding: 0; }

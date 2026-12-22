@@ -104,15 +104,6 @@ img { display: block; max-width: 100%; }
 .global-nav a:hover { color: #fff; }
 .global-nav nav a { position: relative; }
 .global-nav nav a.active { color: #fff; }
-.global-nav nav a.active::after {
-  position: absolute;
-  right: 0;
-  bottom: -8px;
-  left: 0;
-  height: 1px;
-  content: "";
-  background: #fff;
-}
 
 .intro-scene {
   position: relative;
