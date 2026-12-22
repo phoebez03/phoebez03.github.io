@@ -1,0 +1,144 @@
+.about-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  column-gap: clamp(42px, 8vw, 120px);
+  padding-block: clamp(32px, 4vw, 54px);
+  scroll-margin-top: 48px !important;
+}
+.practice-tools { display: flex; flex-direction: column; container-type: inline-size; }
+/* The plain list stays readable when scripting is unavailable. */
+.tool-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.tool-list li { display: flex; align-items: center; gap: 10px; }
+.tool-list img { width: 36px; height: auto; object-fit: contain; }
+.tool-list li:nth-child(1) img { transform: rotate(-24deg) scale(1.12); }
+.tool-list li:nth-child(2) img { transform: rotate(20deg); }
+.tool-wheel.is-ready, .is-ready .painting-grid {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.tool-wheel button, .gallery-controls button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #365c7d;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.tool-wheel.is-ready {
+  position: relative;
+  width: min(94%, 445px);
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
+}
+.tool-wheel.is-ready::before, .tool-wheel.is-ready::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.tool-wheel.is-ready::before { inset: 10.5%; border: 1px solid #7796b250; }
+.tool-wheel.is-ready::after {
+  inset: 14%;
+  background: repeating-conic-gradient(#7295b3a6 0deg .55deg, transparent .55deg 4deg);
+  mask: radial-gradient(closest-side, transparent 95%, black 96%);
+}
+.is-ready .tool-list { display: block; }
+.is-ready .tool-list li {
+  position: absolute;
+  inset: 41.5%;
+  z-index: 1;
+}
+.tool-list button { width: 100%; height: 100%; }
+.tool-list button img {
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 1cqw 1cqw #17376424);
+}
+.tool-list button:hover img { scale: 1.09; }
+.tool-name:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: clamp(16px, 6.7cqw, 29px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+:is(.step-prev, .step-next) svg { width: 55%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.step-prev svg { transform: rotate(180deg); }
+.gallery-controls > button:hover { background: #ffffffa6; color: #0066cc; }
+
+/* Each row rests on a narrow wire ledge. */
+.practice-skills { container-type: inline-size; }
+.skill-rack { position: relative; display: grid; gap: 3.8cqw; padding-block: 1.6cqw; }
+.skill-rack::before, .skill-rack::after {
+  content: "";
+  position: absolute;
+  inset-block: 7% 0;
+  width: 1.05cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, #8c9cab, #fafcff 39%, #a6b6c5 75%, #899caf);
+  box-shadow: 2px 3px 4px #45556925;
+}
+.skill-rack::before { left: 8%; }
+.skill-rack::after { right: 8%; }
+.card-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.6%;
+  padding-inline: 3.5%;
+  position: relative;
+  z-index: 1;
+}
+.card-shelf::after {
+  content: "";
+  position: absolute;
+  bottom: -.65cqw;
+  left: 0;
+  width: 100%;
+  height: 1.45cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(#92a3b4, #f9fcff 25%, #c4d3df 48%, #8c9dad 85%, #697e91);
+  box-shadow: 0 1px 1px #2f42572e, 0 1.3cqw 1.6cqw #45566d26;
+  pointer-events: none;
+}
+.skill-postcard {
+  position: relative;
+  padding: 1.1cqw 1.1cqw 0;
+  margin: 0;
+  border: 0;
+  background: #fffefa;
+  color: #224669;
+  box-shadow: 0 1px 3px #24385624, 0 1cqw 2cqw #26395719;
+  transform: rotate(var(--lean, 1deg));
+  transform-origin: bottom;
+  font-size: clamp(11px, 3cqw, 16px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.skill-postcard:nth-child(odd) { --lean: -2deg; }
+.card-shelf:nth-child(2) .skill-postcard { --lean: 2.2deg; }
+.card-shelf:nth-child(2) .skill-postcard:nth-child(2) { --lean: -1.6deg; }
+.skill-postcard img { height: 16.25cqw; object-fit: cover; }
+/* Frame the semantic swatches within the wide design system board. */
+.system-palette { height: 16.25cqw; overflow: hidden; }
+.system-palette img { height: 218%; object-position: 42% center; transform: translateY(-13%); }
+.skill-postcard figcaption { text-align: center; display: grid; place-content: center; min-height: max(7.5cqw, 2.25em); padding: .35em 0 .5em; }
+@container (max-width: 345px) {
+  .skill-postcard figcaption { margin-inline: -.6cqw; letter-spacing: -.04em; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .about-workbench { column-gap: 6vw; grid-template-columns: 42fr 58fr; }
+  .about-workbench .section-title h2 { font-size: 27px; }
+}
+@media (max-width: 640px) {
+  .about-workbench { grid-template-columns: 1fr; gap: 28px; }
+  .tool-wheel.is-ready { max-width: 320px; }
+}

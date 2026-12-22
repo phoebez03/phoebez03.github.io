@@ -46,47 +46,6 @@
 .path-affiliation span { display: block; }
 .path-affiliation[id] { scroll-margin-top: 180px; }
 .path-affiliation:target strong { color: #176ba4; text-decoration: underline; text-decoration-color: #c3d9e7; text-underline-offset: 5px; }
-/* Offscreen: different photo shapes and overlapping memories, not a card grid. */
-.about-hobbies { padding-top: 65px; }
-.offscreen-board { position: relative; height: 835px; margin-top: 12px; isolation: isolate; }
-.offscreen-board::before { content: ""; position: absolute; z-index: -2; inset: 35px 33px 30px; background-color: #faf9f5; background-image: linear-gradient(#5c8caf13 1px,transparent 1px),linear-gradient(90deg,#5c8caf13 1px,transparent 1px); background-size: 32px 32px; transform: rotate(-1.5deg); clip-path: polygon(1% 0,98% 1%,100% 96%,92% 98%,76% 97%,61% 100%,45% 98%,26% 100%,0 98%); }
-.offscreen-board figure { margin: 0; position: absolute; }
-.offscreen-football { top: 100px; left: 10px; width: 215px; transform: rotate(-7deg); }
-.torn-photo { padding: 6px; background: #fff; filter: drop-shadow(1px 5px 8px #0001); clip-path: polygon(1% 0,96% 1%,98% 13%,96% 29%,100% 44%,97% 62%,99% 79%,97% 98%,81% 97%,61% 100%,41% 98%,20% 99%,0 96%,2% 77%,0 56%,2% 37%,0 16%); }
-.torn-photo img { height: 290px; object-fit: cover; object-position: center; }
-.offscreen-football figcaption { font-size: 28px; padding: 12px 10px 0; color: var(--pen); }
-.offscreen-tennis { width: 350px; top: 5px; left: 248px; transform: rotate(3deg); z-index: 2; }
-.offscreen-tennis > img { height: 458px; object-fit: cover; object-position: center; }
-.offscreen-tennis figcaption { font-size: 27px; padding-block: 12px 16px; }
-.offscreen-golf { width: 283px; top: 76px; right: 5px; transform: rotate(7deg); }
-.offscreen-golf > img { height: 455px; object-fit: cover; border-radius: 48% 48% 2px 2px / 29% 29% 2px 2px; box-shadow: 0 14px 24px #36443217; }
-.offscreen-golf .paperclip { left: auto; right: 22px; top: 0; transform: rotate(-15deg); }
-.offscreen-golf figcaption { color: var(--pen); font-size: 30px; margin: 8px 0 0 24px; }
-.offscreen-pickleball { width: 260px; left: 554px; top: 440px; transform: rotate(-8deg); z-index: 3; }
-.offscreen-pickleball::before { content: ""; position: absolute; inset: -8px -9px 36px -7px; border: 2px solid #557d9c; transform: rotate(2deg); pointer-events: none; }
-.offscreen-pickleball > img { height: 320px; object-fit: cover; object-position: center 66%; box-shadow: 0 9px 24px #0001; }
-.offscreen-pickleball figcaption { color: var(--pen); font-size: 27px; margin: 9px 0 0; text-align: right; }
-.offscreen-paint { position: absolute; bottom: 30px; left: 268px; width: 190px; text-align: center; transform: rotate(-6deg); }
-.offscreen-paint img { width: 160px; height: 145px; object-fit: contain; margin: 0 auto 12px; mix-blend-mode: multiply; transition: transform .4s; }
-.offscreen-paint:hover img { transform: translateY(-5px) rotate(4deg); }
-.offscreen-paint .handwritten { font-size: 26px; color: var(--pen); }
-.about-gallery { padding-top: 55px; padding-bottom: 90px; }
-.painting-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 42px 28px; padding: 10px 8px; }
-.painting-print { position: relative; margin: 0; padding: 10px 10px 0; box-shadow: 0 5px 18px #252b3410; background: #fff; transform: rotate(-2deg); }
-.painting-print:nth-child(2) { transform: rotate(2deg); }
-.painting-print:nth-child(3) { transform: rotate(-1deg); }
-.painting-print:nth-child(4) { transform: rotate(1.5deg); }
-.painting-print:nth-child(5) { transform: rotate(-2.5deg); }
-.painting-print:nth-child(6) { transform: rotate(2deg); }
-.painting-open { position: relative; display: block; }
-.painting-image { display: block; overflow: hidden; aspect-ratio: 4/3; background: #f1f1f2; }
-.painting-image img { height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.22,.8,.25,1); }
-.painting-print:first-child .painting-image img { transform: scale(1.22); object-position: 49% 70%; }
-.painting-open:hover img { transform: scale(1.045); }
-.painting-print:first-child .painting-open:hover img { transform: scale(1.27); }
-.painting-print figcaption { display: flex; flex-direction: column; gap: 5px; padding: 15px 7px 17px; font-size: 13px; }
-.painting-print figcaption .handwritten { font-size: 16px; color: #7b7f88; }
-.gallery-note { margin: 45px 0 0; color: var(--pen); text-align: center; font-size: 23px; transform: rotate(-2deg); }
 .painting-dialog { padding: 0; width: min(1100px,94vw); max-width: 94vw; max-height: 94svh; background: #f8f8fa; color: #29292c; border: 1px solid #ffffff7d; border-radius: 16px; box-shadow: 0 40px 90px #0004; }
 .painting-dialog::backdrop { background: #16181ce0; }
 .painting-dialog-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #e0e0e3; }
@@ -95,7 +54,6 @@
 .painting-dialog button:hover { background: #dedee5; }
 .painting-dialog-stage { display: grid; grid-template-columns: 40px minmax(0,1fr) 40px; gap: 15px; padding: 20px; align-items: center; }
 .painting-full { width: 100%; max-height: 70svh; object-fit: contain; }
-.painting-dialog-caption { font-size: 12px; text-align: center; margin: 0; padding: 0 20px 20px; color: #73737a; }
 body.painting-view-open { overflow: hidden; }
 
 @media (max-width: 1230px) {
@@ -107,11 +65,6 @@ body.painting-view-open { overflow: hidden; }
   .path-melbourne .path-photo img { height: 270px; }
   .path-la .path-photo img { height: 230px; }
   .path-pittsburgh .path-photo img { height: 195px; }
-  .offscreen-tennis { width: 31%; left: 23%; }
-  .offscreen-football { width: 20%; left: 0; }
-  .offscreen-golf { width: 25%; right: 0; }
-  .offscreen-pickleball { width: 25%; left: 49%; }
-  .offscreen-paint { left: 25%; }
 }
 @media (max-width: 900px) {
   .about-intro-section { grid-template-columns: .9fr 1.1fr; min-height: 680px; gap: 15px; }
@@ -126,19 +79,6 @@ body.painting-view-open { overflow: hidden; }
   .path-pittsburgh .path-photo img { height: 250px; }
   .path-affiliation p, .path-affiliation strong { font-size: 12px; }
   .path-affiliation img { width: 30px; height: 30px; }
-  .offscreen-board { height: 720px; }
-  .offscreen-football { top: 95px; }
-  .torn-photo img { height: 220px; }
-  .offscreen-tennis { top: 0; width: 33%; left: 23%; }
-  .offscreen-tennis > img { height: 340px; }
-  .offscreen-golf { top: 65px; width: 26%; }
-  .offscreen-golf > img { height: 340px; }
-  .offscreen-pickleball { top: 370px; }
-  .offscreen-pickleball > img { height: 260px; }
-  .offscreen-paint { bottom: 14px; left: 19%; width: 140px; }
-  .offscreen-paint img { width: 130px; height: 125px; }
-  .painting-grid { gap: 30px 19px; }
-  .painting-print { padding: 7px 7px 0; }
 }
 @media (max-width: 680px) {
   .scrapbook-section, .about-intro-section { margin-inline: 24px; }
@@ -154,30 +94,6 @@ body.painting-view-open { overflow: hidden; }
   .path-photo figcaption { font-size: 21px; }
   .path-affiliation { gap: 7px; }
   .path-affiliation p, .path-affiliation strong { font-size: 11px; }
-  .offscreen-board { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 18px; align-items: start; height: auto; padding: 12px 0 10px; }
-  .offscreen-board::before { inset: 30px -10px 10px; }
-  .offscreen-board figure { position: relative; inset: auto; width: 100%; }
-  .offscreen-football { margin-top: 50px !important; }
-  .torn-photo { padding: 4px; }
-  .torn-photo img { height: 205px; }
-  .offscreen-football figcaption { font-size: 23px; padding-top: 6px; }
-  .offscreen-tennis { transform: rotate(5deg); padding: 6px 6px 0; z-index: 2; }
-  .offscreen-tennis > img { height: 245px; }
-  .offscreen-tennis figcaption { font-size: 22px; padding: 9px; }
-  .offscreen-tennis .paper-tape { width: 65px; height: 23px; left: calc(50% - 32px); }
-  .offscreen-golf { transform: rotate(-5deg); margin-top: 5px !important; }
-  .offscreen-golf > img { height: 280px; }
-  .offscreen-golf figcaption { font-size: 26px; }
-  .offscreen-golf .paperclip { right: 10px; height: 48px; width: 17px; }
-  .offscreen-pickleball { transform: rotate(6deg); margin: -26px 0 0 -4px !important; }
-  .offscreen-pickleball > img { height: 240px; }
-  .offscreen-pickleball figcaption { font-size: 23px; }
-  .offscreen-paint { position: relative; grid-column: 1/-1; inset: auto; width: 150px; margin: 10px auto 0; transform: rotate(-4deg); }
-  .offscreen-paint img { height: 115px; width: 125px; }
-  .offscreen-paint .handwritten { font-size: 24px; }
-  .painting-grid { grid-template-columns: 1fr 1fr; gap: 25px 15px; padding: 8px 0; }
-  .painting-image { aspect-ratio: 1; }
-  .painting-print figcaption { font-size: 11px; padding-block: 12px; }
   .painting-dialog-stage { grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; }
   .painting-dialog-stage img { grid-column: 1/-1; grid-row: 1; max-height: 62svh; }
   .painting-dialog-stage button { justify-self: center; }
@@ -197,162 +113,21 @@ body.painting-view-open { overflow: hidden; }
   .path-stop { gap: 12px; grid-template-columns: 41% 1fr; }
   .path-photo img, .path-melbourne .path-photo img, .path-la .path-photo img, .path-pittsburgh .path-photo img { height: 150px; }
   .path-photo figcaption { font-size: 15px; }
-  .offscreen-tennis > img { height: 215px; }
-  .torn-photo img { height: 185px; }
-  .offscreen-golf > img { height: 240px; }
-  .offscreen-pickleball > img { height: 215px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .apple-about *, .apple-about *::before, .apple-about *::after { transition: none !important; }
 }
 
 /* Photographs are placed one at a time. */
-.path-title, .skill-title { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.path-title { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .path-affiliation { padding-bottom: 20px; }
 .path-affiliation strong { font-weight: 500; }
 .path-affiliation > img { filter: saturate(.85); }
-/* A compact visual inventory: labels identify skills without opening images. */
-.about-workbench, .about-hobbies { padding-block: 32px 28px; scroll-margin-top: 72px !important; }
+.about-hobbies { padding-block: 32px 28px; scroll-margin-top: 72px !important; }
 .about-workbench .section-title, .about-hobbies .section-title { margin-bottom: 22px; }
-.skill-board { --skill-photo-height: clamp(85px,18svh,150px); position: relative; display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); align-items: center; gap: 32px 16px; padding: 18px 5px 22px; isolation: isolate; }
-.skill-board::before { content: ""; position: absolute; z-index: -2; inset: 28px 8px 10px; transform: rotate(-1deg); background: #faf9f5; clip-path: polygon(0 0,100% 1%,99% 98%,85% 99%,60% 98%,32% 100%,0 99%); }
-.skill-sheet { grid-column: span 2; min-width: 0; margin: 0; position: relative; padding: 7px 7px 0; background: #fff; box-shadow: 0 5px 14px #26334212; }
-.skill-image { display: flex; align-items: center; justify-content: center; height: var(--skill-photo-height); overflow: hidden; }
-.skill-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.skill-sheet figcaption { color: #315d79; font-size: clamp(16px,1.65vw,21px); line-height: 1.2; padding: 10px 0 12px; text-align: center; white-space: nowrap; }
-.skill-sheet .paper-tape { width: 58px; height: 18px; top: -9px; left: calc(50% - 29px); }
-.skill-sheet .paperclip { height: 43px; width: 14px; top: -18px; left: auto; right: 13px; }
-.sheet-prototype { transform: rotate(-3deg); }
-.sheet-prototype img { object-fit: cover; object-position: 50% 55%; }
-.sheet-wire { transform: rotate(3deg); background: #f5f1e4; margin-top: 16px; }
-.sheet-wire .skill-image { background: #202020; }
-.sheet-system { transform: rotate(-2deg); background: #f1f4f4; }
-.sheet-interview { transform: rotate(3deg); background: #eef0e2; margin-top: 20px; }
-.sheet-interview .skill-image { height: calc(var(--skill-photo-height) * .82); }
-.sheet-collaboration { transform: rotate(-3deg); }
-.sheet-collaboration .skill-image { height: calc(var(--skill-photo-height) * .85); }
-.sheet-blueprint { grid-column: 2/4; transform: rotate(-2deg); background: #f5f1e4; }
-.sheet-flow { grid-column: 4/6; transform: rotate(2deg); margin-top: 20px; }
-.sheet-flow .skill-image { height: calc(var(--skill-photo-height) * .76); }
-.sheet-journey { grid-column: 6/8; transform: rotate(-3deg); background: #edf2f8; }
-.sheet-journey .skill-image, .sheet-access .skill-image { height: calc(var(--skill-photo-height) * .72); }
-.sheet-access { grid-column: 8/10; transform: rotate(3deg); background: #f5f1e4; margin-top: 16px; }
-.tool-sticker { position: absolute; z-index: 4; width: 42px; height: 42px; filter: drop-shadow(0 3px 3px #1d2b3c20); pointer-events: none; }
-.tool-sticker img { width: 100%; height: 100%; object-fit: contain; }
-.sticker-figma { top: 42%; left: 18%; transform: rotate(13deg); }
-.sticker-adobe { top: 2%; right: 0; transform: rotate(-10deg); }
-.sticker-codex { bottom: 6%; left: 3%; transform: rotate(8deg); }
-.sticker-claude { bottom: 10%; right: 3%; transform: rotate(-13deg); }
-/* Small fan keepsakes: the personal sport photos keep visual priority. */
-.football-fans { position: absolute; top: 532px; left: 18px; width: 215px; z-index: 3; }
-.fan-stickers { position: relative; height: 173px; }
-.fan-stickers img { position: absolute; object-fit: contain; height: 170px; width: 132px; filter: drop-shadow(0 5px 3px #2c342520); }
-.fan-mbappe { left: 0; top: -7px; transform: rotate(-9deg); }
-.fan-kaka { right: -1px; top: 8px; transform: rotate(7deg); }
-.football-fans p { text-align: center; color: #58748a; font-size: 22px; line-height: 1.25; margin: 13px 0 0; transform: rotate(-3deg); }
-.football-fans p span { color: #b9544e; }
-@media (max-width: 1230px) {
-  .football-fans { left: 0; width: 20%; }
-  .fan-stickers img { width: 61%; }
-}
-@media (max-width: 900px) {
-  .football-fans { top: 416px; width: 24%; left: -3%; }
-  .fan-stickers { height: 145px; }
-  .fan-stickers img { height: 140px; }
-  .football-fans p { font-size: 19px; }
-}
-@media (max-width: 680px) {
-  .path-facts { margin: 0; padding: 0 4px; }
-  .path-affiliation { padding-bottom: 16px; }
-  .football-fans { position: relative; inset: auto; width: 100%; grid-column: 1; grid-row: 3; margin-top: 10px; }
-  .fan-stickers { height: 135px; }
-  .fan-stickers img { height: 130px; }
-  .football-fans p { font-size: 17px; white-space: nowrap; }
-  .offscreen-paint { grid-column: 2; grid-row: 3; width: 135px; margin-top: 40px; }
-  .offscreen-paint img { width: 100px; height: 95px; }
-  .offscreen-paint .handwritten { font-size: 21px; }
-}
-@media (prefers-reduced-motion: reduce) {
-
-}
-@media (max-width: 360px) {
-  .football-fans p { font-size: 15px; }
-  .offscreen-paint { width: 120px; }
-}
-
-/* Keep each collage within the viewport, with the labels at reading size. */
-.about-hobbies { --hobby-height: clamp(320px,calc(100svh - 210px),500px); }
-.offscreen-board { height: var(--hobby-height); width: min(100%,940px); margin: 4px auto 0; }
-.offscreen-board::before { inset: 18px 10px 10px; background-size: 25px 25px; }
-.offscreen-board figure { position: absolute; margin: 0 !important; }
-.offscreen-board .offscreen-football { top: 16%; left: 1%; width: 17%; }
-.torn-photo { padding: 4px; }
-.torn-photo img { height: calc(var(--hobby-height) * .46); width: 100%; }
-.offscreen-board .offscreen-football figcaption { font-size: 22px; padding: 6px 5px 0; }
-.offscreen-board .offscreen-tennis { top: 1%; left: 24%; width: 25%; padding: 7px 7px 0; }
-.offscreen-board .offscreen-tennis > img { height: calc(var(--hobby-height) * .62); }
-.offscreen-board .offscreen-tennis figcaption { font-size: 23px; padding: 8px 0 10px; }
-.offscreen-board .offscreen-tennis .paper-tape { width: 65px; height: 22px; left: calc(50% - 32px); top: -12px; }
-.offscreen-board .offscreen-golf { top: 8%; right: 3%; width: 19%; }
-.offscreen-board .offscreen-golf > img { height: calc(var(--hobby-height) * .61); }
-.offscreen-board .offscreen-golf figcaption { font-size: 24px; margin: 7px 0 0 12px; }
-.offscreen-board .offscreen-golf .paperclip { height: 48px; width: 17px; right: 14px; }
-.offscreen-board .offscreen-pickleball { top: 38%; left: 54%; width: 18%; }
-.offscreen-board .offscreen-pickleball > img { height: calc(var(--hobby-height) * .46); }
-.offscreen-board .offscreen-pickleball figcaption { font-size: 22px; margin-top: 7px; }
-.offscreen-board .offscreen-pickleball::before { inset: -5px -5px 26px; }
-.football-fans { top: auto; bottom: 1%; left: 4%; width: 145px; }
-.fan-stickers { height: 105px; }
-.fan-stickers img { height: 104px; width: 90px; }
-.football-fans p { font-size: 17px; margin-top: 7px; white-space: nowrap; }
-.offscreen-paint { bottom: 1%; left: 32%; width: 125px; margin: 0; }
-.offscreen-paint img { width: 100px; height: 85px; margin-bottom: 4px; }
-.offscreen-paint .handwritten { font-size: 22px; }
-@media (min-width: 681px) and (max-width: 900px) {
-  .skill-board { gap: 24px 10px; }
-  .skill-sheet { padding-inline: 5px; }
-  .skill-sheet figcaption { font-size: 14px; }
-  .tool-sticker { width: 34px; height: 34px; }
-}
 @media (max-width: 680px) {
   .about-workbench, .about-hobbies { padding-block: 22px 20px; margin-inline: 20px; }
   .about-workbench .section-title, .about-hobbies .section-title { margin-bottom: 16px; }
-  .skill-board { --skill-photo-height: clamp(42px,8svh,68px); grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 18px; padding: 10px 4px; }
-  .skill-sheet { grid-column: auto; grid-row: auto; margin: 0; padding: 5px 5px 0; }
-  .skill-sheet .skill-image { height: var(--skill-photo-height); }
-  .skill-sheet figcaption { font-size: clamp(14px,3.8vw,18px); padding: 6px 0 8px; }
-  .sheet-access { grid-column: 1/-1; width: 54%; justify-self: center; }
-  .sheet-interview .skill-image img, .sheet-collaboration .skill-image img { object-fit: cover; }
-  .skill-sheet .paper-tape { width: 36px; height: 12px; top: -6px; left: calc(50% - 18px); }
-  .skill-sheet .paperclip { height: 28px; width: 10px; top: -10px; right: 8px; }
-  .tool-sticker { width: 28px; height: 28px; }
-  .sticker-figma { top: 18%; left: 43%; }
-  .sticker-adobe { top: 0; right: -3px; }
-  .sticker-codex { bottom: 7%; left: 3%; }
-  .sticker-claude { bottom: 9%; right: 3%; }
-  .about-hobbies { --hobby-height: clamp(400px,calc(100svh - 175px),570px); }
-  .offscreen-board { display: block; padding: 0; }
-  .offscreen-board .offscreen-football { top: 7%; left: 0; width: 41%; }
-  .torn-photo img { height: calc(var(--hobby-height) * .29); }
-  .offscreen-board .offscreen-football figcaption { font-size: 18px; }
-  .offscreen-board .offscreen-tennis { top: 0; left: auto; right: 0; width: 46%; padding: 5px 5px 0; }
-  .offscreen-board .offscreen-tennis > img { height: calc(var(--hobby-height) * .35); }
-  .offscreen-board .offscreen-tennis figcaption { font-size: 18px; padding: 5px 0 6px; }
-  .offscreen-board .offscreen-tennis .paper-tape { width: 42px; height: 15px; left: calc(50% - 21px); top: -8px; }
-  .offscreen-board .offscreen-golf { top: 43%; left: 2%; right: auto; width: 42%; }
-  .offscreen-board .offscreen-golf > img { height: calc(var(--hobby-height) * .32); }
-  .offscreen-board .offscreen-golf figcaption { font-size: 19px; margin-top: 4px; }
-  .offscreen-board .offscreen-golf .paperclip { height: 30px; width: 11px; right: 5px; }
-  .offscreen-board .offscreen-pickleball { top: 44%; left: auto; right: 1%; width: 43%; }
-  .offscreen-board .offscreen-pickleball > img { height: calc(var(--hobby-height) * .29); }
-  .offscreen-board .offscreen-pickleball figcaption { font-size: 18px; margin-top: 5px; }
-  .football-fans { position: absolute; inset: auto auto 0 1%; width: 40%; margin: 0; }
-  .fan-stickers { height: 62px; }
-  .fan-stickers img { height: 62px; width: 57%; }
-  .football-fans p { font-size: 12px; margin-top: 3px; }
-  .offscreen-paint { position: absolute; inset: auto 2% 0 auto; width: 37%; margin: 0; }
-  .offscreen-paint img { height: 55px; width: 70px; margin-bottom: 1px; }
-  .offscreen-paint .handwritten { font-size: 18px; }
 }
 
 .intro-orbit { display: none; }
@@ -439,4 +214,162 @@ body.painting-view-open { overflow: hidden; }
   text-align: center;
   line-height: 1.1;
   color: #396d92;
+}
+
+/* Paintings sit on one continuous, draggable row of framed prints. */
+.about-gallery { padding-block: 28px 42px; }
+.about-gallery .section-title { margin-bottom: clamp(16px, 2.4vw, 32px); }
+.painting-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.painting-print { margin: 0; min-width: 0; }
+.painting-open {
+  display: block;
+  padding: clamp(7px, 1.15vw, 16px);
+  background: #fffefa;
+  border: 1px solid #c6b499;
+  box-shadow: 0 2px 2px #78695266, 0 7px 12px #24354918, 0 22px 38px -15px #283f5540;
+}
+.painting-image { display: block; overflow: hidden; aspect-ratio: 4/3; }
+.painting-image img { height: 100%; object-fit: cover; pointer-events: none; }
+.painting-print:first-child img { transform: scale(1.27); transform-origin: 49% 70%; }
+.art-carousel.is-ready .painting-grid {
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
+  align-items: center;
+  isolation: isolate;
+  gap: 0;
+}
+.is-ready .painting-print {
+  grid-area: 1 / 1;
+  width: min(47%, 530px, 75svh);
+  transform: translateX(var(--x)) perspective(1050px) rotateY(var(--turn)) scale(var(--scale));
+}
+.is-ready .painting-open { cursor: pointer; }
+.is-ready .painting-open[aria-current] { cursor: zoom-in; }
+.art-carousel .painting-grid.dragging, .dragging .painting-open, .tool-wheel.dragging, .tool-wheel.dragging button { cursor: grabbing; }
+.gallery-controls:not([hidden]), .gallery-dots { display: flex; align-items: center; justify-content: center; }
+.gallery-controls { gap: 15px; margin-top: clamp(22px, 3vw, 40px); }
+.gallery-controls > button { width: 44px; height: 44px; background: #ffffff80; box-shadow: 0 2px 8px #25364a12; }
+.gallery-dots button { width: 25px; height: 40px; }
+.gallery-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aabaca;
+  transition: transform .25s;
+}
+.gallery-dots button[aria-current]::before { background: #2369a9; transform: scale(1.45); }
+.gallery-dots button:hover::before { background: #437aa9; }
+@media (max-width: 680px) {
+  .about-gallery { padding-block: 20px 26px; }
+  .painting-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .is-ready .painting-print { width: 73%; }
+  .gallery-controls { gap: 7px; }
+}
+
+/* Offscreen */
+.hobby-collage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 100 / 58;
+  color: #285f94;
+  text-align: center;
+}
+.hobby-collage :is(figure, .football-fans, .offscreen-paint) {
+  position: absolute;
+  margin: 0;
+  rotate: var(--tilt);
+}
+.hobby-collage .handwritten {
+  display: block;
+  font-size: clamp(17px, 2.7cqw, 30px);
+  line-height: 1.15;
+  margin: .6cqw 0 0;
+}
+.hobby-collage figure, .offscreen-paint {
+  transition: scale .3s, rotate .3s;
+  user-select: none;
+  -webkit-user-select: none;
+  translate: var(--dx, 0) var(--dy, 0);
+}
+.hobby-collage.interactive figure { cursor: grab; touch-action: pan-y pinch-zoom; }
+.hobby-collage figure img {
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+@media (hover: hover) {
+  .hobby-collage figure:hover, .offscreen-paint:hover { scale: 1.055; rotate: 0deg; z-index: 4; }
+}
+.hobby-collage figure.moving { cursor: grabbing; scale: 1.055; rotate: 0deg; z-index: 5; }
+.offscreen-football { left: 2%; top: 17%; width: 22%; --tilt: -9deg; }
+.offscreen-football img {
+  aspect-ratio: .9;
+  clip-path: polygon(1% 2%, 34% 0, 38% 1%, 67% 0, 100% 2%, 98% 38%, 100% 53%, 98% 99%, 60% 98%, 35% 100%, 22% 98%, 0 99%, 1% 70%, 0 44%);
+}
+.offscreen-football figcaption { position: absolute; bottom: 104%; left: 14%; }
+.offscreen-tennis { left: 23%; width: 30%; top: 6%; --tilt: 5deg; }
+.offscreen-tennis img {
+  aspect-ratio: .815;
+  object-position: 50% 84%;
+  clip-path: polygon(0 1%, 19% 0, 28% 1%, 62% 0, 100% 1%, 99% 49%, 100% 88%, 99% 100%, 83% 99%, 68% 100%, 42% 98%, 27% 100%, 0 99%, 1% 52%);
+}
+.offscreen-tennis .handwritten { margin-right: 34%; }
+.offscreen-golf { left: 74%; top: 6%; width: 23%; --tilt: 9deg; }
+.offscreen-golf img { aspect-ratio: .64; border-radius: 50%; }
+.offscreen-pickleball { left: 52%; top: 31%; width: 24%; --tilt: -8deg; }
+.offscreen-pickleball img {
+  aspect-ratio: 1;
+  object-position: center 65%;
+  clip-path: polygon(1% 0, 72% 1%, 98% 0, 100% 45%, 99% 93%, 94% 92%, 86% 96%, 72% 95%, 67% 98%, 52% 96%, 40% 100%, 20% 97%, 14% 99%, 0 96%, 1% 60%);
+}
+.football-fans { width: 23%; top: 53%; left: 3%; --tilt: -4deg; pointer-events: none; }
+.fan-stickers { display: flex; justify-content: center; align-items: end; }
+.fan-stickers img { width: 58%; height: auto; }
+.fan-mbappe { rotate: -8deg; margin-right: -14%; }
+.fan-kaka { rotate: 8deg; }
+.football-fans .handwritten { font-size: clamp(14px, 2.1cqw, 24px); white-space: nowrap; }
+.offscreen-paint { width: 12%; top: 74%; left: 39%; --tilt: 9deg; color: inherit; }
+.offscreen-paint img { mix-blend-mode: multiply; }
+.hobby-collage .tennis-ball {
+  position: absolute;
+  z-index: 6;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  width: max(38px, var(--size));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tennis-ball span {
+  width: min(100%, var(--size));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 32% 24%, #f6ff9f, #d6ef33 38%, #b4d31f 63%, #859e14 87%);
+  box-shadow: 0 .55cqw .75cqw -.35cqw #31451155;
+  transition: scale .2s;
+}
+.tennis-ball svg { width: 100%; display: block; rotate: var(--angle); fill: none; stroke: ivory; stroke-width: 5; }
+.tennis-ball:disabled { cursor: default; }
+.tennis-ball:enabled:is(:hover, :focus-visible) span { scale: 1.18; }
+.tennis-ball:active span { scale: .86; }
+.hobby-collage .flyby { pointer-events: none; }
+@media (max-width: 575px) {
+  .hobby-collage { aspect-ratio: 100 / 163; }
+  .hobby-collage .handwritten { font-size: 5.6cqw; }
+  .offscreen-football { top: 14%; left: 2%; width: 42%; }
+  .offscreen-tennis { top: 3%; left: 45%; width: 52%; }
+  .offscreen-golf { top: 59%; left: 4%; width: 36%; --tilt: -8deg; }
+  .offscreen-pickleball { top: 50%; left: 53%; width: 44%; }
+  .football-fans { top: 34%; width: 38%; }
+  .football-fans .handwritten { font-size: 4.3cqw; }
+  .offscreen-paint { top: 83%; left: 60%; width: 22%; }
 }

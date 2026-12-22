@@ -2,22 +2,19 @@
   const artworks = [...document.querySelectorAll('.painting-open')];
   const dialog = document.querySelector('.painting-dialog');
   let activePainting = 0;
-  let paintingOpener;
   const displayPainting = (index) => {
     activePainting = (index + artworks.length) % artworks.length;
     const art = artworks[activePainting];
     const full = dialog.querySelector('.painting-full');
+    art.closest('.art-carousel')?.dispatchEvent(new CustomEvent('paintingchange', { detail: activePainting }));
     full.src = art.href;
     full.alt = art.querySelector('img').alt;
-    dialog.querySelector('h2').textContent = art.dataset.title;
-    dialog.querySelector('.painting-dialog-caption').textContent =
-      `${activePainting + 1} of ${artworks.length} · ${art.dataset.detail}`;
+    dialog.querySelector('h2').textContent = `${activePainting + 1} / ${artworks.length}`;
   };
   if (dialog && typeof dialog.showModal === 'function') {
     artworks.forEach((art, index) => art.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      paintingOpener = art;
       displayPainting(index);
       dialog.showModal();
       document.body.classList.add('painting-view-open');
@@ -38,7 +35,7 @@
     });
     dialog.addEventListener('close', () => {
       document.body.classList.remove('painting-view-open');
-      paintingOpener?.focus({ preventScroll: true });
+      artworks[activePainting].focus({ preventScroll: true });
     });
   }
 

@@ -36,11 +36,14 @@
     <meta property="og:image" content="https://phoebez03.github.io/og.png">
     <link rel="preload" href="/about/profile/profile-cambridge.jpg" as="image">
     <link rel="stylesheet" href="/apple-about.css?v=25">
-    <link rel="stylesheet" href="/about-collage.css?v=19">
+    <link rel="stylesheet" href="/about-collage.css?v=24">
+    <link rel="stylesheet" href="/about/skills/practice.css?v=7">
     <script defer src="/vendor/gsap.min.js"></script>
     <link rel="stylesheet" href="/about/journey.css?v=12">
     <script defer src="/about/journey.js?v=7"></script>
-    <script defer src="/apple-about.js?v=19"></script>
+    <script defer src="/about/collections.js?v=3"></script>
+    <script defer src="/about/hobbies/offscreen.js?v=3"></script>
+    <script defer src="/apple-about.js?v=20"></script>
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3"/>
 <link rel="shortcut icon" href="/favicon.ico?v=3"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/>
@@ -115,55 +118,107 @@
         </div>
       </section>
 
-      <section class="about-workbench scrapbook-section" id="my-practice" aria-labelledby="skills-heading">
-        <div class="section-title skill-title" data-reveal><h2 id="skills-heading">Skill</h2></div>
-        <div class="skill-board">
-          <figure class="skill-sheet sheet-prototype" data-reveal><span class="paper-tape" aria-hidden="true"></span><div class="skill-image"><img src="/about/studio/about-prototyping.jpg" alt="Paper prototypes and hand-drawn interface sketches on a studio table" width="3024" height="4032" loading="lazy"></div><figcaption class="handwritten">Prototyping</figcaption></figure>
-          <figure class="skill-sheet sheet-wire" data-reveal><div class="skill-image"><img src="/about/skills/about-wireframing.png" alt="Mobile wireframe screens arranged in Figma with collaborator cursors" width="461" height="513" loading="lazy"></div><figcaption class="handwritten">Wireframing</figcaption></figure>
-          <figure class="skill-sheet sheet-system" data-reveal><span class="paperclip" aria-hidden="true"></span><div class="skill-image"><img src="/about/skills/about-design-system.jpg?v=2" alt="Bumble Skill Snack design system with reusable headings, icons, buttons and interactions" width="3024" height="4032" loading="lazy"></div><figcaption class="handwritten">Design system</figcaption></figure>
-          <figure class="skill-sheet sheet-interview" data-reveal><span class="paper-tape" aria-hidden="true"></span><div class="skill-image"><img src="/about/skills/about-interview-stickers.png" alt="A user interview with a physical prototype; faces covered by paper smiley stickers" width="1448" height="1086" loading="lazy"></div><figcaption class="handwritten">User interviews</figcaption></figure>
-          <figure class="skill-sheet sheet-collaboration" data-reveal><div class="skill-image"><img src="/about/studio/about-collaboration.jpg" alt="A shared Figma critique board with collaborators and their design explorations" width="4032" height="3024" loading="lazy"></div><figcaption class="handwritten">Collaboration</figcaption></figure>
-          <figure class="skill-sheet sheet-blueprint" data-reveal><span class="paper-tape" aria-hidden="true"></span><div class="skill-image"><img src="/about/skills/about-service-blueprint.jpg?v=2" alt="Fine dining service blueprint made with sticky notes for customer actions, frontstage, backstage and support processes" width="3024" height="4032" loading="lazy"></div><figcaption class="handwritten">Service blueprint</figcaption></figure>
-          <figure class="skill-sheet sheet-flow" data-reveal><div class="skill-image"><img src="/about/skills/about-user-flow.png" alt="User flow for browsing, adding and comparing AI tools for designers" width="4096" height="2107" loading="lazy"></div><figcaption class="handwritten">User flows</figcaption></figure>
-          <figure class="skill-sheet sheet-journey" data-reveal><div class="skill-image"><img src="/about/skills/about-journey-map.png" alt="Student job seeker journey map showing application stages, stress, information and touchpoints" width="1289" height="595" loading="lazy"></div><figcaption class="handwritten">Journey mapping</figcaption></figure>
-          <figure class="skill-sheet sheet-access" data-reveal><span class="paper-tape" aria-hidden="true"></span><div class="skill-image"><img src="/about/skills/about-wcag.png" alt="WCAG accessibility audit with support levels, user impact and testing methods" width="2826" height="1296" loading="lazy"></div><figcaption class="handwritten">WCAG</figcaption></figure>
-          <span class="tool-sticker sticker-figma" data-reveal><img src="/brand/home-collage/home-figma-transparent.png" alt="Figma" width="80" height="80" loading="lazy"></span>
-          <span class="tool-sticker sticker-adobe" data-reveal><img src="/brand/home-collage/home-adobe-transparent.png" alt="Adobe" width="80" height="80" loading="lazy"></span>
-          <span class="tool-sticker sticker-codex" data-reveal><img src="/brand/home-collage/home-codex.png" alt="Codex" width="80" height="80" loading="lazy"></span>
-          <span class="tool-sticker sticker-claude" data-reveal><img src="/brand/home-collage/home-claude.png" alt="Claude" width="80" height="80" loading="lazy"></span>
+      <section class="about-workbench scrapbook-section" id="my-practice" aria-labelledby="tools-heading skills-heading">
+        <div class="practice-tools" data-reveal>
+          <div class="section-title"><h2 id="tools-heading">Tools</h2></div>
+          <div class="tool-wheel" role="group" aria-label="Tools">
+            <ul class="tool-list">
+              <li><img src="/brand/home-collage/home-figma-transparent.png" alt="" width="80" height="80" loading="lazy">Figma</li>
+              <li><img src="/brand/home-collage/home-adobe-transparent.png" alt="" width="80" height="80" loading="lazy">Adobe</li>
+              <li><img src="/about/skills/tools/vscode.png" alt="" width="80" height="80" loading="lazy">VS Code</li>
+              <li><img src="/brand/home-collage/home-codex.png" alt="" width="80" height="80" loading="lazy">Codex</li>
+              <li><img src="/about/skills/tools/claude.png" alt="" width="80" height="80" loading="lazy">Claude</li>
+              <li><img src="/about/skills/tools/jira.svg" alt="" width="80" height="80" loading="lazy">Jira</li>
+              <li><img src="/about/skills/tools/capcut.png" alt="" width="80" height="80" loading="lazy">CapCut</li>
+            </ul>
+            <span class="tool-name" hidden></span>
+          </div>
         </div>
-      </section>
-
-      <section class="about-hobbies scrapbook-section" id="hobbies" aria-labelledby="hobbies-heading">
-        <div class="section-title" data-reveal><h2 id="hobbies-heading">Offscreen</h2></div>
-        <div class="offscreen-board">
-          <figure class="offscreen-football" data-reveal><div class="torn-photo"><img src="/about/hobbies/about-football.jpg" alt="A soccer shirt sleeve and a hand holding a paper bag" loading="lazy"></div><figcaption class="handwritten">Soccer</figcaption></figure>
-          <figure class="offscreen-tennis paper-print" data-reveal><span class="paper-tape" aria-hidden="true"></span><img src="/about/hobbies/about-tennis.jpg" alt="Phoebe holding a tennis racket beside the blue courts at Kia Arena" loading="lazy"><figcaption class="handwritten">Tennis</figcaption></figure>
-          <figure class="offscreen-golf" data-reveal><span class="paperclip" aria-hidden="true"></span><img src="/about/hobbies/about-golf.jpg" alt="Phoebe preparing a golf shot at a driving range" loading="lazy"><figcaption class="handwritten">Golf</figcaption></figure>
-          <figure class="offscreen-pickleball" data-reveal><img src="/about/hobbies/about-pickleball.jpg" alt="Two pickleball paddles and a yellow ball beside the court net" loading="lazy"><figcaption class="handwritten">Pickleball</figcaption></figure>
-          <div class="football-fans" data-reveal><div class="fan-stickers"><img class="fan-mbappe" src="/about/hobbies/about-mbappe-sticker.png" alt="Mbappé in his number 10 shirt, a small paper cutout" width="1122" height="1402" loading="lazy"><img class="fan-kaka" src="/about/hobbies/about-kaka-sticker.png" alt="Kaká in his number 22 shirt, a small paper cutout" width="1208" height="1268" loading="lazy"></div><p class="handwritten">Mbappé &amp; Kaká <span aria-hidden="true">♡</span></p></div>
-          <a class="offscreen-paint" href="#paintings" data-reveal><img src="/brand/home-collage/home-painting.png" alt="Watercolour paint palette" loading="lazy"><span class="handwritten">Painting</span></a>
-
+        <div class="practice-skills" data-reveal>
+          <div class="section-title"><h2 id="skills-heading">Design skills</h2></div>
+          <div class="skill-rack">
+            <div class="card-shelf">
+              <figure class="skill-postcard">
+                <img src="/about/skills/about-interview-stickers.png" alt="A user interview with a physical prototype; faces covered by paper smiley stickers" width="1448" height="1086" loading="lazy">
+                <figcaption>User interviews</figcaption>
+              </figure>
+              <figure class="skill-postcard">
+                <img src="/about/skills/about-journey-map.png" alt="Student job seeker journey map showing application stages, stress, information and touchpoints" width="1289" height="595" loading="lazy">
+                <figcaption>Journey mapping</figcaption>
+              </figure>
+              <figure class="skill-postcard">
+                <img src="/about/skills/about-service-blueprint.jpg?v=2" alt="Fine dining service blueprint made with sticky notes for customer actions, frontstage, backstage and support processes" width="3024" height="4032" loading="lazy">
+                <figcaption>Service blueprint</figcaption>
+              </figure>
+            </div>
+            <div class="card-shelf">
+              <figure class="skill-postcard">
+                <img src="/about/skills/reading-user-flow.webp" alt="Library reading station flow from setup and book recognition to reading and ending the session" width="2048" height="1259" loading="lazy">
+                <figcaption>User flows</figcaption>
+              </figure>
+              <figure class="skill-postcard">
+                <img src="/about/skills/about-wireframing.png" alt="Mobile wireframe screens arranged in Figma with collaborator cursors" width="461" height="513" loading="lazy">
+                <figcaption>Wireframing</figcaption>
+              </figure>
+              <figure class="skill-postcard">
+                <img src="/about/studio/about-prototyping.jpg" alt="Paper prototypes and hand-drawn interface sketches on a studio table" width="3024" height="4032" loading="lazy">
+                <figcaption>Prototyping</figcaption>
+              </figure>
+            </div>
+            <div class="card-shelf">
+              <figure class="skill-postcard">
+                <div class="system-palette"><img src="/about/skills/reading-design-system.webp" alt="Semantic colors for brand, text and surfaces in the library design system" width="2048" height="663" loading="lazy"></div>
+                <figcaption>Design system</figcaption>
+              </figure>
+              <figure class="skill-postcard">
+                <img src="/about/skills/about-wcag.png" alt="WCAG accessibility audit with support levels, user impact and testing methods" width="2826" height="1296" loading="lazy">
+                <figcaption>WCAG</figcaption>
+              </figure>
+              <figure class="skill-postcard">
+                <img src="/about/studio/about-collaboration.jpg" alt="A shared Figma critique board with collaborators and their design explorations" width="4032" height="3024" loading="lazy">
+                <figcaption>Collaboration</figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="about-gallery scrapbook-section" id="paintings" aria-labelledby="paintings-heading">
         <div class="section-title" data-reveal><h2 id="paintings-heading">Paintings</h2></div>
-        <div class="painting-grid">
-          <figure class="painting-print" data-reveal><a class="painting-open" href="/about/paintings/painting-starry-night.jpg" data-title="Starry night" data-detail="Inspired by Van Gogh" aria-label="View Starry night painting"><span class="painting-image"><img src="/about/paintings/painting-starry-night.jpg" alt="Phoebe’s Starry Night study on an easel" loading="lazy"></span></a><figcaption><span>Starry night</span></figcaption></figure>
-          <figure class="painting-print" data-reveal><a class="painting-open" href="/about/paintings/painting-waterlilies.jpg" data-title="Water lilies" data-detail="Water & reflections" aria-label="View Water lilies painting"><span class="painting-image"><img src="/about/paintings/painting-waterlilies.jpg" alt="Phoebe’s water lily painting clipped to a drawing board" loading="lazy"></span></a><figcaption><span>Water lilies</span></figcaption></figure>
-          <figure class="painting-print" data-reveal><a class="painting-open" href="/about/paintings/painting-studio.jpg" data-title="Almond blossoms" data-detail="Inspired by Van Gogh" aria-label="View Almond blossoms painting"><span class="painting-image"><img src="/about/paintings/painting-studio.jpg" alt="Phoebe’s painting of white almond blossoms against a blue background" loading="lazy"></span></a><figcaption><span>Almond blossoms</span></figcaption></figure>
-          <figure class="painting-print" data-reveal><a class="painting-open" href="/about/paintings/painting-sunset-2.jpg" data-title="At the shore" data-detail="Light & colour" aria-label="View At the shore painting"><span class="painting-image"><img src="/about/paintings/painting-sunset-2.jpg" alt="Phoebe’s painting of a vivid sunset over breaking waves" loading="lazy"></span></a><figcaption><span>At the shore</span></figcaption></figure>
-          <figure class="painting-print" data-reveal><a class="painting-open" href="/about/paintings/painting-water-garden.jpg" data-title="Water garden" data-detail="A study in green" aria-label="View Water garden painting"><span class="painting-image"><img src="/about/paintings/painting-water-garden.jpg" alt="Phoebe’s painting of green lily pads on blue water" loading="lazy"></span></a><figcaption><span>Water garden</span></figcaption></figure>
-          <figure class="painting-print" data-reveal><a class="painting-open" href="/about/paintings/painting-sunset-1.jpg" data-title="Golden hour" data-detail="From my easel" aria-label="View Golden hour painting"><span class="painting-image"><img src="/about/paintings/painting-sunset-1.jpg" alt="Phoebe’s golden sunset painting on an easel" loading="lazy"></span></a><figcaption><span>Golden hour</span></figcaption></figure>
+        <div class="art-carousel" role="group" aria-roledescription="carousel" aria-label="My paintings" data-reveal>
+          <div class="painting-grid">
+            <figure class="painting-print"><a class="painting-open" href="/about/paintings/painting-starry-night.jpg" draggable="false" aria-label="View Starry night painting"><span class="painting-image"><img src="/about/paintings/painting-starry-night.jpg" alt="Phoebe’s Starry Night study on an easel" loading="lazy"></span></a></figure>
+            <figure class="painting-print"><a class="painting-open" href="/about/paintings/painting-waterlilies.jpg" draggable="false" aria-label="View Water lilies painting"><span class="painting-image"><img src="/about/paintings/painting-waterlilies.jpg" alt="Phoebe’s water lily painting clipped to a drawing board" loading="lazy"></span></a></figure>
+            <figure class="painting-print"><a class="painting-open" href="/about/paintings/painting-studio.jpg" draggable="false" aria-label="View Almond blossoms painting"><span class="painting-image"><img src="/about/paintings/painting-studio.jpg" alt="Phoebe’s painting of white almond blossoms against a blue background" loading="lazy"></span></a></figure>
+            <figure class="painting-print"><a class="painting-open" href="/about/paintings/painting-sunset-2.jpg" draggable="false" aria-label="View At the shore painting"><span class="painting-image"><img src="/about/paintings/painting-sunset-2.jpg" alt="Phoebe’s painting of a vivid sunset over breaking waves" loading="lazy"></span></a></figure>
+            <figure class="painting-print"><a class="painting-open" href="/about/paintings/painting-water-garden.jpg" draggable="false" aria-label="View Water garden painting"><span class="painting-image"><img src="/about/paintings/painting-water-garden.jpg" alt="Phoebe’s painting of green lily pads on blue water" loading="lazy"></span></a></figure>
+            <figure class="painting-print"><a class="painting-open" href="/about/paintings/painting-sunset-1.jpg" draggable="false" aria-label="View Golden hour painting"><span class="painting-image"><img src="/about/paintings/painting-sunset-1.jpg" alt="Phoebe’s golden sunset painting on an easel" loading="lazy"></span></a></figure>
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" class="step-prev" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="gallery-dots"></div>
+            <button type="button" class="step-next" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-hobbies scrapbook-section" id="hobbies" aria-labelledby="hobbies-heading">
+        <div class="section-title" data-reveal><h2 id="hobbies-heading">Offscreen</h2></div>
+        <div class="hobby-collage">
+          <figure class="offscreen-football"><img src="/about/hobbies/about-football.jpg" alt="A soccer shirt sleeve and a hand holding a paper bag" loading="lazy"><figcaption class="handwritten">Soccer</figcaption></figure>
+          <figure class="offscreen-tennis"><img src="/about/hobbies/about-tennis.jpg" alt="Phoebe holding a tennis racket beside the blue courts at Kia Arena" loading="lazy"><figcaption class="handwritten">Tennis</figcaption></figure>
+          <figure class="offscreen-golf"><img src="/about/hobbies/about-golf.jpg" alt="Phoebe preparing a golf shot at a driving range" loading="lazy"><figcaption class="handwritten">Golf</figcaption></figure>
+          <figure class="offscreen-pickleball"><img src="/about/hobbies/about-pickleball.jpg" alt="Two pickleball paddles and a yellow ball beside the court net" loading="lazy"><figcaption class="handwritten">Pickleball</figcaption></figure>
+          <div class="football-fans"><div class="fan-stickers"><img class="fan-mbappe" src="/about/hobbies/about-mbappe-sticker.png" alt="Mbappé in his number 10 shirt, a small paper cutout" width="1122" height="1402" loading="lazy"><img class="fan-kaka" src="/about/hobbies/about-kaka-sticker.png" alt="Kaká in his number 22 shirt, a small paper cutout" width="1208" height="1268" loading="lazy"></div><p class="handwritten">Mbappé &amp; Kaká <span aria-hidden="true">♡</span></p></div>
+          <a class="offscreen-paint" href="#paintings"><img src="/brand/home-collage/home-painting.png" alt="Watercolour paint palette" loading="lazy"><span class="handwritten">Painting</span></a>
+
         </div>
       </section>
     </main>
 
     <dialog class="painting-dialog" aria-labelledby="painting-dialog-title">
-      <div class="painting-dialog-bar"><h2 id="painting-dialog-title">My paintings</h2><button type="button" class="painting-close" autofocus aria-label="Close painting">×</button></div>
+      <div class="painting-dialog-bar"><h2 id="painting-dialog-title" aria-live="polite">Paintings</h2><button type="button" class="painting-close" autofocus aria-label="Close painting">×</button></div>
       <div class="painting-dialog-stage"><button type="button" class="painting-prev" aria-label="Previous painting">‹</button><img class="painting-full" alt=""><button type="button" class="painting-next" aria-label="Next painting">›</button></div>
-      <p class="painting-dialog-caption" aria-live="polite"></p>
     </dialog>
 
     <footer class="site-footer" aria-labelledby="about-footer-contact-title">
