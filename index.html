@@ -38,9 +38,9 @@
     <link rel="shortcut icon" href="./favicon.ico?v=3"/>
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"/>
     <script>document.documentElement.classList.add('motion-ready', 'experience-complete');</script>
-    <link rel="stylesheet" href="./apple-home.css?v=65">
+    <link rel="stylesheet" href="./apple-home.css?v=67">
     <script defer src="./vendor/gsap.min.js"></script>
-    <script defer src="./apple-home.js?v=37"></script>
+    <script defer src="./apple-home.js?v=38"></script>
   <link rel="stylesheet" href="/folio-glass.css?v=8" data-folio-glass>
 </head>
   <body class="apple-home">
@@ -95,19 +95,26 @@
               </svg>
               <div class="badge-face">
                 <div class="badge-slot" aria-hidden="true"></div>
-                <div class="badge-tagline">
-                  <h1 id="intro-title">
-                    <span class="badge-title">Product Designer</span>
-                    <span class="badge-phrase">who <span class="ink-underline">ships<svg viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 Q92 1 254 5 M32 10 Q145 5 242 9"/></svg></span>.</span>
-                  </h1>
+                <h1 class="badge-tagline" id="intro-title">
+                  Product/UX <span>Designer</span>
+                </h1>
+                <div class="badge-profile">
+                  <div class="badge-links">
+                    <a class="badge-linkedin" href="https://linkedin.com/in/phoebe-zhang-4a6866246" target="_blank" rel="noopener noreferrer" aria-label="Phoebe on LinkedIn (opens in a new tab)" title="LinkedIn">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" fill="white">
+                        <rect width="40" height="40" fill="#0a66c2"/>
+                        <circle cx="10.5" cy="10.5" r="3"/>
+                        <path d="M8 15h5v17H8zM16.5 15h5v2.3c1-1.8 2.8-2.8 5.2-2.8 4.7 0 6.3 2.9 6.3 7.6V32h-5.3v-9c0-2.3-.5-4-2.9-4-2.6 0-3.1 2.1-3.1 4.1V32h-5.2z"/>
+                      </svg>
+                    </a>
+                    <a class="badge-schools" href="/about/#my-path" aria-label="My education at Carnegie Mellon University and the University of Melbourne">
+                      <img src="./about/education/cmu-logo.png" alt="Carnegie Mellon University" title="Carnegie Mellon University · HCI" width="40" height="40">
+                      <img src="./brand/unimelb-logo.png" alt="University of Melbourne" title="University of Melbourne · Psychology" width="40" height="40">
+                    </a>
+                  </div>
+                  <img class="badge-portrait" src="./about/profile/profile-oxford.jpg" alt="Phoebe Zhang" width="1600" height="1200" fetchpriority="high">
                 </div>
-                <figure class="badge-portrait">
-                  <img src="./about/profile/profile-oxford.jpg" alt="Phoebe" width="144" height="136" fetchpriority="high">
-                  <svg class="portrait-accents" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <path d="M3 16Q4 10 8 3M12 21Q19 12 26 10M18 30Q25 27 33 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                  </svg>
-                  <figcaption>Phoebe</figcaption>
-                </figure>
+                <p class="badge-name">Phoebe</p>
                 <p class="badge-specialty">I specialize in complex, <span>data-rich</span> &amp; <span>AI-powered</span> products.</p>
               </div>
             </div>
@@ -123,11 +130,6 @@
               <span class="studio-callout callout-sketch" data-callout="sketch"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1 18 13 10 14 7 22Z"/></svg>I design by hands</span>
             </div>
           </figure>
-
-          <div class="collage-piece school-pair" aria-label="Education">
-            <figure><span class="school-logo cmu-logo"><img src="./brand/cmu-logo.png" alt="Carnegie Mellon University"></span><figcaption>HCI</figcaption></figure>
-            <figure><span class="school-logo"><img src="./brand/unimelb-logo.png" alt="University of Melbourne"></span><figcaption>Psychology</figcaption></figure>
-          </div>
 
           <figure class="collage-piece screen-time-print"><span class="paper-tape" aria-hidden="true"></span><img src="./brand/home-collage/home-screen-time.png" alt="My Screen Time snapshot: All Usage 28h 51m, Figma 8h 11m."></figure>
           <a class="collage-piece painting-print" href="/about/#paintings" aria-label="See my watercolor paintings"><span class="paper-tape" aria-hidden="true"></span><span class="painting-crop"><img src="./about/paintings/painting-starry-night.jpg" alt="My painting inspired by The Starry Night"></span></a>
@@ -147,7 +149,7 @@
 
       <section class="project-section" id="projects" aria-labelledby="projects-title">
         <div class="section-header">
-          <div><h2 id="projects-title">Selected work<span class="title-dot">.</span></h2></div>
+          <div><h2 id="projects-title">Selected work</h2></div>
         </div>
 
         <div class="project-feature-list" id="project-grid">

@@ -88,7 +88,6 @@
     settle('.badge-tagline', { y: 7 }, 'catch+=.4', { duration: .42 });
     settle('.badge-specialty', { y: 5 }, 'catch+=.52', { duration: .38 });
     settle('.studio-window', { x: 14, y: 18, rotation: -1.5, scale: .975 }, 'studio', { duration: .9 });
-    settle('.school-pair', { y: 8 }, 'connections+=.12');
     settle('.callout-code', { x: -5, y: 6, scale: .96 }, 'studio+=.48', { duration: .48 });
     settle('.callout-figma', { x: -5, y: 6, scale: .96 }, 'studio+=.7', { duration: .48 });
     settle('.callout-sketch', { x: -5, y: 6, scale: .96 }, 'studio+=.92', { duration: .48 });
@@ -104,11 +103,6 @@
       settle(selector, { x, y, rotation, scale: .92 }, `personal+=${offset}`,
         { duration: .72, ease: 'back.out(1.12)' });
     });
-    const underline = document.querySelector('.ink-underline path');
-    const length = underline.getTotalLength();
-    entrance.fromTo(underline, { strokeDasharray: length, strokeDashoffset: length },
-      { strokeDashoffset: 0, duration: .55, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset' }, 'catch+=.65');
-
     document.querySelectorAll('.hobby-play img').forEach((image, index) => {
       idleMotion.push(gsap.to(image, {
         y: [-3,-4,-2,-3][index], rotation: [-1.5,2,1.5,-2][index],
