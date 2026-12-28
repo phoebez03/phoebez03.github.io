@@ -1673,7 +1673,10 @@
     concept.id = 'concept';
     page.querySelectorAll('.pagelens-stage-copy .mvp-keywords').forEach((node) => node.remove());
 
-    nav.innerHTML = '<a href="#problem">Problem</a><a href="#process">Process</a><a href="#prototypes">Prototypes</a><a href="#concept">Demo</a><a href="#reflection">Reflection</a>';
+    // Current PageLens exports include the finished contents menu in the first paint.
+    if (!nav.querySelector('.case-chapter-links')) {
+      nav.innerHTML = '<a href="#problem">Problem</a><a href="#process">Process</a><a href="#prototypes">Prototypes</a><a href="#concept">Demo</a><a href="#reflection">Reflection</a>';
+    }
     hero.after(nav, problem, process, ...(prototypes ? [prototypes] : []), concept, reflection);
   }
 
@@ -1794,6 +1797,7 @@
     const hero = page.querySelector('.case-hero');
     const problem = page.querySelector('.problem-section');
     const impact = page.querySelector('.kb-impact-simple');
+    const designSystem = page.querySelector('#design-system');
     const nextProject = page.querySelector('.case-next');
     if (!hero || !problem || !impact || !nextProject) return;
 
@@ -1804,20 +1808,6 @@
         '.product-story, .process-section, .decisions-section, .reflection-section, .case-anchor-nav, .kb-story-section, .kb-story-nav, .kb-image-dialog'
       )
       .forEach((node) => node.remove());
-
-    const problemIntro = problem.querySelector('.case-section-intro');
-    const problemLabel = problemIntro?.querySelector('.case-section-label');
-    setTextIfNeeded(problemLabel, 'Problem');
-    if (problemLabel) problemLabel.removeAttribute('id');
-    if (problemIntro) {
-      problemIntro.querySelector('h2')?.remove();
-      problemIntro.querySelector('p:last-of-type')?.remove();
-      const problemHeading = document.createElement('h3');
-      problemHeading.className = 'kb-section-title';
-      problemHeading.id = 'problem-heading';
-      problemHeading.textContent = 'Students were preparing for the test, not learning to reason';
-      problemLabel?.after(problemHeading);
-    }
 
     const storyNav = document.createElement('nav');
     storyNav.className = 'case-anchor-nav kb-story-nav';
@@ -1874,19 +1864,19 @@
           <div class="kb-mode-stories" aria-label="Four initial learning modes and the students each supported">
             <article class="kb-mode-story">
               <div class="kb-mode-story-copy"><span class="kb-mode-index">01 / 04</span><h4>Guided mode</h4><p class="kb-mode-audience"><span>Designed for</span> students learning a concept for the first time, with underlined terms that open definitions and an expanded glossary beside the question.</p></div>
-              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the early Guided mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-guided-mode-initial.png" data-kb-caption="Early Guided mode · inline terminology definitions and glossary"><img src="/projects/kb-tutor/process/kb-tutor-guided-mode-initial.png" alt="Early Guided mode question with the underlined term plasma membrane and an expanded glossary beside it" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-guided-glossary" aria-hidden="true"></span><span class="kb-mode-focus kb-mode-focus-guided-term" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-guided-glossary" data-kb-target=".kb-mode-focus-guided-glossary" aria-hidden="true">Glossary</span><span class="kb-mode-callout kb-mode-callout-guided-term" data-kb-target=".kb-mode-focus-guided-term" aria-hidden="true">Underlined definition</span></div><figcaption>Early Guided mode · inline definitions and glossary</figcaption></figure>
+              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the early Guided mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-guided-mode-initial.png" data-kb-caption="Early Guided mode · inline terminology definitions and glossary"><img width="2875" height="1613" src="/projects/kb-tutor/process/kb-tutor-guided-mode-initial.png" alt="Early Guided mode question with the underlined term plasma membrane and an expanded glossary beside it" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-guided-glossary" aria-hidden="true"></span><span class="kb-mode-focus kb-mode-focus-guided-term" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-guided-glossary" data-kb-target=".kb-mode-focus-guided-glossary" aria-hidden="true">Glossary</span><span class="kb-mode-callout kb-mode-callout-guided-term" data-kb-target=".kb-mode-focus-guided-term" aria-hidden="true">Underlined definition</span></div><figcaption>Early Guided mode · inline definitions and glossary</figcaption></figure>
             </article>
             <article class="kb-mode-story">
               <div class="kb-mode-story-copy"><span class="kb-mode-index">02 / 04</span><h4>Practice mode</h4><p class="kb-mode-audience"><span>Designed for</span> students ready to answer with less scaffolding: no question index or underlined terminology links. A follow-up question checks their reasoning; the collapsed glossary opens only when they need it.</p></div>
-              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the early Practice mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-practice-mode-initial.png" data-kb-caption="Early Practice mode · follow-up question and optional glossary"><img src="/projects/kb-tutor/process/kb-tutor-practice-mode-initial.png" alt="Early Practice mode showing a follow-up reasoning question and a collapsed glossary that can be opened on demand" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-practice-glossary" aria-hidden="true"></span><span class="kb-mode-focus kb-mode-focus-practice-followup" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-practice-glossary" data-kb-target=".kb-mode-focus-practice-glossary" aria-hidden="true">Opens on demand</span><span class="kb-mode-callout kb-mode-callout-practice-followup" data-kb-target=".kb-mode-focus-practice-followup" aria-hidden="true">Follow-up question</span></div><figcaption>Early Practice mode · follow-up question and optional glossary</figcaption></figure>
+              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the early Practice mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-practice-mode-initial.png" data-kb-caption="Early Practice mode · follow-up question and optional glossary"><img width="2876" height="1617" src="/projects/kb-tutor/process/kb-tutor-practice-mode-initial.png" alt="Early Practice mode showing a follow-up reasoning question and a collapsed glossary that can be opened on demand" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-practice-glossary" aria-hidden="true"></span><span class="kb-mode-focus kb-mode-focus-practice-followup" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-practice-glossary" data-kb-target=".kb-mode-focus-practice-glossary" aria-hidden="true">Opens on demand</span><span class="kb-mode-callout kb-mode-callout-practice-followup" data-kb-target=".kb-mode-focus-practice-followup" aria-hidden="true">Follow-up question</span></div><figcaption>Early Practice mode · follow-up question and optional glossary</figcaption></figure>
             </article>
             <article class="kb-mode-story">
               <div class="kb-mode-story-copy"><span class="kb-mode-index">03 / 04</span><h4>Exam mode</h4><p class="kb-mode-audience"><span>Designed for</span> students ready to test what they know in a timed attempt, without feedback while they answer.</p></div>
-              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the early Exam mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-exam-mode-initial.png" data-kb-caption="Early Exam mode · timed assessment without in-session feedback"><img src="/projects/kb-tutor/process/kb-tutor-exam-mode-initial.png" alt="Early Exam mode showing the question timer, with no feedback during the attempt" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-exam" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-exam" data-kb-target=".kb-mode-focus-exam" aria-hidden="true">Timer</span></div><figcaption>Early Exam mode · timed attempt, no feedback while answering</figcaption></figure>
+              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the early Exam mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-exam-mode-initial.png" data-kb-caption="Early Exam mode · timed assessment without in-session feedback"><img width="2867" height="1619" src="/projects/kb-tutor/process/kb-tutor-exam-mode-initial.png" alt="Early Exam mode showing the question timer, with no feedback during the attempt" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-exam" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-exam" data-kb-target=".kb-mode-focus-exam" aria-hidden="true">Timer</span></div><figcaption>Early Exam mode · timed attempt, no feedback while answering</figcaption></figure>
             </article>
             <article class="kb-mode-story">
               <div class="kb-mode-story-copy"><span class="kb-mode-index">04 / 04</span><h4>Review mode</h4><p class="kb-mode-audience"><span>Designed for</span> students returning to questions they previously got wrong, using the same question and feedback flow as Practice.</p></div>
-              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the Review mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" data-kb-caption="Review mode · Practice-style feedback on a previously missed question"><img src="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" alt="Review mode revisiting a missed biology question with answer feedback and a collapsed glossary" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-review" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-review" data-kb-target=".kb-mode-focus-review" aria-hidden="true">Previously missed</span></div><figcaption>Early Review mode · revisiting a missed question</figcaption></figure>
+              <figure class="kb-mode-visual"><div class="kb-mode-screen"><button class="kb-mode-zoom kb-zoomable" type="button" aria-label="Enlarge the Review mode screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" data-kb-caption="Review mode · Practice-style feedback on a previously missed question"><img width="1671" height="941" src="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" alt="Review mode revisiting a missed biology question with answer feedback and a collapsed glossary" loading="lazy"></button><span class="kb-mode-focus kb-mode-focus-review" aria-hidden="true"></span><span class="kb-mode-callout kb-mode-callout-review" data-kb-target=".kb-mode-focus-review" aria-hidden="true">Previously missed</span></div><figcaption>Early Review mode · revisiting a missed question</figcaption></figure>
             </article>
           </div>
         </article>
@@ -1979,7 +1969,7 @@
               <figure class="kb-teacher-screenshot">
                 <div class="kb-teacher-screen-pair">
                   <div class="kb-teacher-screen-frame is-standards">
-                    <button class="kb-zoomable" type="button" aria-label="Enlarge early teacher dashboard performance-by-standard screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-teacher-dashboard-early-standards.png" data-kb-caption="Early teacher dashboard · performance by standard"><img src="/projects/kb-tutor/process/kb-tutor-teacher-dashboard-early-standards.png" alt="Early teacher dashboard with performance by standard, correct and accuracy columns, and status labels" loading="lazy"></button>
+                    <button class="kb-zoomable" type="button" aria-label="Enlarge early teacher dashboard performance-by-standard screenshot" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-teacher-dashboard-early-standards.png" data-kb-caption="Early teacher dashboard · performance by standard"><img src="/projects/kb-tutor/process/kb-tutor-teacher-dashboard-early-standards.png" width="1005" height="573" alt="Early teacher dashboard with performance by standard, correct and accuracy columns, and status labels" loading="lazy"></button>
                     <span class="kb-teacher-marker is-one" aria-hidden="true">01</span>
                     <span class="kb-teacher-marker is-two" aria-hidden="true">02</span>
                     <span class="kb-teacher-marker is-three" aria-hidden="true">03</span>
@@ -2024,9 +2014,11 @@
           <div class="kb-review-before">
             <figure class="kb-review-before-figure">
               <span class="kb-review-state">Before · Review Mode</span>
-              <button class="kb-zoomable" type="button" aria-label="Enlarge the earlier Review Mode screen" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" data-kb-caption="Before · Review Mode"><img src="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" alt="Earlier Review Mode showing a previously missed question and feedback beneath the answer choices" loading="lazy"></button>
-              <span class="kb-review-before-pin is-question" aria-hidden="true">01 <span>Same question again</span></span>
-              <span class="kb-review-before-pin is-feedback" aria-hidden="true">02 <span>Feedback again</span></span>
+              <div class="kb-review-before-media">
+                <button class="kb-zoomable" type="button" aria-label="Enlarge the earlier Review Mode screen" data-kb-zoom="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" data-kb-caption="Before · Review Mode"><img width="1671" height="941" src="/projects/kb-tutor/process/kb-tutor-review-mode-initial.png" alt="Earlier Review Mode showing a previously missed question and feedback beneath the answer choices" loading="lazy"></button>
+                <span class="kb-review-before-pin is-question" aria-hidden="true">01 <span>Same question again</span></span>
+                <span class="kb-review-before-pin is-feedback" aria-hidden="true">02 <span>Feedback again</span></span>
+              </div>
               <figcaption class="kb-review-before-key"><span>01 · Same question again</span><span>02 · Feedback again</span></figcaption>
             </figure>
             <div class="kb-review-before-copy"><span>What we saw in MVP3</span><p>In Review, time on task stayed around <strong>5 seconds</strong> across attempts.</p><p>We hypothesized that repeating a question with familiar feedback might not give students a new reason to review. The time data alone cannot establish why students moved quickly.</p></div>
@@ -2063,7 +2055,7 @@
           </article>
           <article class="kb-iteration-story kb-note-iteration kb-story-reveal" role="listitem" id="kb-saq-solution">
             <div class="kb-note-copy"><span>Solution 03 · Notes</span><h4>Turning feedback into a revision plan</h4><p>Students could identify a concept aloud, but struggled to turn it into a written explanation. I introduced note-taking between feedback and revision to help them articulate the missing reasoning in their own words. The note space supports metacognitive reflection before revision.</p></div>
-            <figure class="kb-note-screen"><button class="kb-zoomable" type="button" aria-label="Enlarge the first note-taking screen" data-kb-zoom="/projects/kb-tutor/showcase/kb-tutor-showcase-teacher-note.png" data-kb-caption="First note-taking screen · guided reflection prompts"><img src="/projects/kb-tutor/showcase/kb-tutor-showcase-teacher-note.png" alt="First note-taking screen with a question and a notes panel asking what to remember, connect, and clarify" loading="lazy"></button><span class="kb-note-highlight" aria-hidden="true"></span><span class="kb-note-pin" aria-hidden="true">Guided prompts</span></figure>
+            <figure class="kb-note-screen"><div class="kb-note-detail"><button class="kb-zoomable" type="button" aria-label="Enlarge the first note-taking screen" data-kb-zoom="/projects/kb-tutor/showcase/kb-tutor-showcase-teacher-note.png" data-kb-caption="First note-taking screen · guided reflection prompts"><img width="2858" height="1598" src="/projects/kb-tutor/showcase/kb-tutor-showcase-teacher-note.png" alt="First note-taking screen with a question and a notes panel asking what to remember, connect, and clarify" loading="lazy"></button><span class="kb-note-highlight" aria-hidden="true"></span><span class="kb-note-pin" data-kb-target=".kb-note-highlight" aria-hidden="true">Guided prompts</span></div></figure>
           </article>
         </div>
 
@@ -2097,6 +2089,8 @@
         </ul>
       </section>`;
 
+    // Reuse the static component samples below the enhanced Part C carousel.
+    if (designSystem) story.querySelector('.kb-prototype-carousel').after(designSystem);
     hero.after(storyNav, impact, problem);
     problem.after(...Array.from(story.children));
     page.querySelectorAll('.kb-iterate img').forEach((image) => { image.loading = 'eager'; });
@@ -2205,7 +2199,7 @@
         }
       });
     }
-    const annotationGroups = [...page.querySelectorAll('.kb-mode-screen, .kb-compare-layer')]
+    const annotationGroups = [...page.querySelectorAll('.kb-mode-screen, .kb-compare-layer, .kb-note-detail')]
       .filter((group) => group.querySelector('[data-kb-target]'));
     const svgNS = 'http://www.w3.org/2000/svg';
     const annotationEdges = (rect, toward) => {
@@ -2229,7 +2223,7 @@
           const marker = document.createElementNS(svgNS, 'marker');
           marker.id = `kb-annotation-tip-${index}`;
           marker.setAttribute('viewBox', '0 0 10 10');
-          marker.setAttribute('refX', '9');
+          marker.setAttribute('refX', '10');
           marker.setAttribute('refY', '5');
           marker.setAttribute('markerWidth', '4');
           marker.setAttribute('markerHeight', '4');
@@ -2243,7 +2237,7 @@
           svg.appendChild(defs);
           group.appendChild(svg);
         }
-        const groupRect = group.getBoundingClientRect();
+        const groupRect = svg.getBoundingClientRect();
         if (!groupRect.width || !groupRect.height) return;
         svg.setAttribute('viewBox', `0 0 ${groupRect.width} ${groupRect.height}`);
         svg.querySelectorAll('.kb-annotation-line').forEach((line) => line.remove());
@@ -2257,9 +2251,19 @@
           const tagRect = localRect(tag);
           const targetRect = localRect(target);
           const tagCenter = { x: tagRect.left + tagRect.width / 2, y: tagRect.top + tagRect.height / 2 };
-          const targetCenter = { x: targetRect.left + targetRect.width / 2, y: targetRect.top + targetRect.height / 2 };
-          const start = annotationEdges(tagRect, targetCenter);
-          const end = annotationEdges(targetRect, tagCenter);
+          // Aim for the nearest straight edge, leaving the rounded corners and stroke clear.
+          const inset = Math.min(groupRect.width * .018, targetRect.width / 2, targetRect.height / 2);
+          const clampToEdge = (point, origin, size) => Math.max(origin + inset, Math.min(point, origin + size - inset));
+          const gap = Math.max(2, Math.min(4, groupRect.width * .005));
+          const end = {
+            x: clampToEdge(tagCenter.x, targetRect.left, targetRect.width),
+            y: clampToEdge(tagCenter.y, targetRect.top, targetRect.height)
+          };
+          if (tagCenter.y < targetRect.top) end.y = targetRect.top - gap;
+          else if (tagCenter.y > targetRect.top + targetRect.height) end.y = targetRect.top + targetRect.height + gap;
+          else if (tagCenter.x < targetRect.left) end.x = targetRect.left - gap;
+          else end.x = targetRect.left + targetRect.width + gap;
+          const start = annotationEdges(tagRect, end);
           const pathData = `M ${start.x} ${start.y} L ${end.x} ${end.y}`;
           for (const className of ['kb-annotation-line-halo', 'kb-annotation-line-arrow']) {
             const path = document.createElementNS(svgNS, 'path');
@@ -2331,7 +2335,10 @@
         const markers = [...teacherEvidence.querySelectorAll('.kb-teacher-marker')];
         const observations = [...teacherEvidence.querySelectorAll('.kb-teacher-observations li')];
         const timeline = window.gsap.timeline({
-          onComplete: () => teacherEvidence.classList.add('is-revealed'),
+          onComplete: () => {
+            teacherEvidence.classList.add('is-revealed');
+            window.gsap.set([...markers, ...observations], { clearProps: 'opacity,visibility,transform' });
+          },
         });
         markers.forEach((marker, index) => {
           const position = index * 1.28;
@@ -2339,14 +2346,12 @@
             autoAlpha: 1,
             duration: .9,
             ease: 'power2.out',
-            clearProps: 'opacity,visibility',
           }, position);
           if (observations[index]) timeline.fromTo(observations[index], { autoAlpha: 0, y: 12 }, {
             autoAlpha: 1,
             y: 0,
             duration: 1.05,
             ease: 'power2.out',
-            clearProps: 'opacity,visibility,transform',
           }, position + .16);
         });
       });
@@ -2512,69 +2517,6 @@
         carousel.append(track);
         showcase.after(carousel);
       }
-    }
-
-    const problemSection = page.querySelector('.problem-section');
-    const problemGrid = problemSection?.querySelector('.problem-grid');
-    if (problemGrid && problemGrid.dataset.visualProblems !== 'true') {
-      problemGrid.dataset.visualProblems = 'true';
-      problemGrid.className = 'kb-problem-board';
-      problemGrid.innerHTML = `
-        <article class="kb-problem-card kb-problem-evidence" id="kb-problem-01">
-          <div class="kb-problem-stat" role="img" aria-label="50.6 percent below proficiency on the Keystone Biology benchmark">
-            <div class="kb-problem-donut" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle class="kb-problem-donut-track" cx="50" cy="50" r="42" pathLength="100"></circle><circle class="kb-problem-donut-value" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="50.6 100"></circle></svg><strong>50.6%</strong></div><span>below proficiency</span><small>Keystone Biology benchmark</small>
-          </div>
-          <div class="kb-problem-copy">
-            <span class="kb-problem-number">Problem 01 · preparation</span>
-            <h3>No <span class="kb-keep-together">Keystone-specific</span> preparation</h3>
-            <p>Students lacked practice aligned to the Keystone exam’s format and standards that could build conceptual understanding.</p>
-            <a class="kb-problem-solution" href="#kb-student-solution"><span class="kb-solution-text">See solution</span><span class="kb-solution-arrow" aria-hidden="true">›</span></a>
-          </div>
-        </article>
-        <article class="kb-problem-card kb-problem-reasoning" id="kb-problem-02">
-          <div class="kb-problem-copy">
-            <span class="kb-problem-number">Problem 02 · students</span>
-            <h3>Recognizing ≠ Understanding</h3>
-            <p>Students could map familiar words to an answer choice without understanding the biological relationship behind it.</p>
-          </div>
-          <div class="kb-problem-demo" aria-label="Familiar terms can lead to a correct answer while the reasoning remains unclear">
-            <span class="kb-problem-demo-label">Current experience</span>
-            <div class="kb-problem-choice-flow">
-              <div class="kb-problem-term-row" aria-hidden="true"><span>sunlight</span><span>chloroplast</span><span>glucose</span></div>
-              <span class="kb-problem-flow-arrow" aria-hidden="true">→</span>
-              <div class="kb-problem-answer"><strong>Choose B</strong><span><i aria-hidden="true">✓</i> Correct</span></div>
-            </div>
-            <div class="kb-problem-question"><strong>But why is it correct?</strong><span>The relationship remains unexplained.</span></div>
-          </div>
-          <a class="kb-problem-solution" href="#kb-saq-solution"><span class="kb-solution-text">See solution</span><span class="kb-solution-arrow" aria-hidden="true">›</span></a>
-        </article>
-        <article class="kb-problem-card kb-problem-visibility" id="kb-problem-03">
-          <div class="kb-problem-copy">
-            <span class="kb-problem-number">Problem 03 · teachers</span>
-            <h3>Scores ≠ Insights</h3>
-            <p>Teachers could see correct answers, but not the misconception behind errors or which students needed support.</p>
-          </div>
-          <div class="kb-problem-demo" aria-label="Simplified teacher dashboard interface example showing overall accuracy">
-            <span class="kb-problem-demo-label">Dashboard UI example</span>
-            <div class="kb-problem-dashboard" aria-hidden="true">
-              <div class="kb-problem-dashboard-head"><span>Teacher dashboard</span><span>Practice</span></div>
-              <div class="kb-problem-dashboard-metric"><span>Overall accuracy</span><strong>62%</strong><i></i></div>
-            </div>
-            <div class="kb-problem-question"><strong>What’s missing?</strong><span>Which concepts caused errors?</span><span>Who needs targeted support?</span></div>
-          </div>
-          <a class="kb-problem-solution" href="#kb-teacher-solution"><span class="kb-solution-text">See solution</span><span class="kb-solution-arrow" aria-hidden="true">›</span></a>
-        </article>`;
-
-      if (!motionPreference.matches && 'IntersectionObserver' in window) {
-        problemGrid.classList.add('is-donut-reveal-ready');
-        const donutObserver = new IntersectionObserver((entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          donutObserver.disconnect();
-          problemGrid.classList.add('is-donut-revealed');
-        }, { threshold: .35 });
-        donutObserver.observe(problemGrid.querySelector('.kb-problem-donut'));
-      }
-
     }
 
     const mvpOneDefaultDescription =
@@ -3480,7 +3422,7 @@
       const scheduleAlignment = () => window.setTimeout(alignInitialProblem, 0);
       if (document.readyState === 'complete') scheduleAlignment();
       else window.addEventListener('load', scheduleAlignment, { once: true });
-    } else if (window.location.pathname.startsWith('/projects/kb-tutor') && /^#(?:kb-(?:student|saq|teacher)-solution|kb-saq-finding-heading|impact|research|design|test|solution|iterate|reflection)$/.test(initialKbHash)) {
+    } else if (window.location.pathname.startsWith('/projects/kb-tutor') && /^#(?:kb-(?:student|saq|teacher)-solution|kb-saq-finding-heading|impact|research|design|design-system|test|solution|iterate|reflection)$/.test(initialKbHash)) {
       const alignInitialSection = () => {
         const target = document.getElementById(initialKbHash.slice(1));
         if (!target) return;
