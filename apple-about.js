@@ -44,16 +44,6 @@
   const motion = gsap.matchMedia();
   motion.add({ animate: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 901px)' }, (context) => {
     if (!context.conditions.animate) return;
-    // One short introduction; text and photograph settle at different moments.
-    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    intro.addLabel('hello', 0)
-      .fromTo('.intro-story > *', { opacity: 0, y: 16 }, {
-        opacity: 1, y: 0, duration: 0.65, stagger: 0.09, clearProps: 'opacity,transform'
-      }, 'hello')
-      .fromTo('.intro-print', { opacity: 0, y: 18, scale: 0.985 }, {
-        opacity: 1, y: 0, scale: 1, duration: 0.8, clearProps: 'opacity,transform'
-      }, 'hello+=0.15');
-
     const pathBoard = document.querySelector('.path-board');
     const stops = [...document.querySelectorAll('.path-stop')];
     const threads = [...document.querySelectorAll('.path-thread path')];
@@ -90,7 +80,7 @@
       pathTimelines.set(stop, sequence);
       return sequence;
     };
-    if (pathBoard && stops.length && !pathBoard.closest('.has-globe')) {
+    if (pathBoard && stops.length && !document.querySelector('.journey-earth')) {
       if (context.conditions.wide) {
         pathSequence = gsap.timeline({ paused: true });
         stops.forEach((stop, index) => {

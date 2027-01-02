@@ -321,3 +321,46 @@
   .journey-stage .about-intro-section { padding-top: 10px; }
   .journey-stage .intro-description { font-size: 15px; line-height: 1.37; margin-bottom: 10px; }
 }
+
+/* Keep the scroll journey usable in short laptop windows. */
+@media (max-height: 619px) {
+  .journey-stage { padding-block: 4px 8px; }
+  .journey-stage .about-intro-section { bottom: 60px; }
+  .journey-stage .intro-story h1 { font-size: clamp(28px, 6svh, 38px); margin-bottom: 12px; }
+  .journey-stage .intro-description { font-size: 15px; line-height: 1.35; margin-bottom: 12px; }
+  .has-globe .path-title h2 { font-size: 24px; }
+  .has-globe .journey-city { font-size: 22px; margin-bottom: 8px; }
+  .has-globe .path-affiliation { gap: 6px; padding-bottom: 7px; }
+  .has-globe .path-affiliation img { width: 20px; height: 20px; }
+  .has-globe .path-affiliation strong { font-size: 13px; margin-bottom: 1px; }
+  .has-globe .path-affiliation p { font-size: 12px; line-height: 1.23; }
+  .apple-about .journey-track button { padding-block: 30px 4px; }
+  .journey-stage .journey-track { margin-top: 6px; }
+}
+@media (min-width: 761px) and (max-height: 519px) {
+  .apple-about #my-path.has-globe { --earth: 46svh; --inset: 68px; }
+  .journey-stage .intro-orbit { width: min(65%, 45svh); }
+  .journey-stage .intro-print { width: min(42%, 29svh); }
+}
+@media (max-width: 760px) and (max-height: 619px) {
+  .apple-about #my-path.has-globe { --earth: min(45vw, 23svh); }
+  .has-globe .path-board { row-gap: 8px; }
+}
+@media (max-width: 365px) {
+  .apple-about .journey-track { width: calc(100% + 24px); margin-inline: -12px; }
+  .apple-about .journey-track button { font-size: 9px; }
+}
+
+/* Reduced motion and very small screens use a still globe with all cities
+   in document order rather than a pinned animation. */
+.still-journey .intro-world {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 22px;
+}
+.still-journey .intro-orbit { display: block; width: 63%; position: relative; }
+.still-journey .journey-earth { width: 100%; }
+.still-journey .journey-earth svg { display: none; }
+.still-journey .intro-orbit > svg { position: absolute; inset: 0; }
+.still-journey .intro-print { width: 41%; margin: 6% 0 0 -7%; }

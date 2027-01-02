@@ -16,8 +16,8 @@
   const board = section.querySelector('.path-board');
   const stops = [intro, ...board.querySelectorAll('.path-stop')];
   const title = section.querySelector('.path-title');
-  const media = matchMedia('screen and (prefers-reduced-motion: no-preference) and (min-height: 620px) and (min-width: 350px)');
-  if (places.length !== stops.length || !media.matches || !CSS.supports('height: 100svh')) return;
+  if (places.length !== stops.length) return;
+  const media = matchMedia('screen and (prefers-reduced-motion: no-preference) and (min-width: 320px) and (min-height: 520px), screen and (prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 390px)');
 
   // Ray/sphere intersection in an orthographic view. One quad, no animation loop.
   function renderer(canvas) {
@@ -82,6 +82,55 @@
     };
   }
 
+  // Keep the same spherical projection without GPU acceleration. Bound the
+  // pixel count so that scrubbing does not redraw a full Retina canvas.
+  function softwareRenderer(canvas) {
+    const ctx = canvas.getContext('2d');
+    const size = 320;
+    const frame = ctx.createImageData(size, size);
+    const normals = [];
+    for (let j = 0; j < size; j++) {
+      const y = 1 - (2*j+1)/size;
+      for (let i = 0; i < size; i++) {
+        const x = (2*i+1)/size - 1;
+        if (x*x + y*y > 1) continue;
+        const z = Math.sqrt(1 - x*x - y*y);
+        const t = Math.max(0, Math.min(1, (-.48*x + .63*y + .85*z + .72) / 1.88));
+        const light = .39 + .75 * t*t*(3-2*t);
+        const rim = .88 * (1-z)**2.35;
+        normals.push(4*(j*size+i), x, y, z, light*(1-rim), rim);
+      }
+    }
+    let map, width, height;
+    return {
+      size,
+      upload(image) {
+        const source = document.createElement('canvas');
+        source.width = width = image.naturalWidth;
+        source.height = height = image.naturalHeight;
+        const sourceCtx = source.getContext('2d');
+        sourceCtx.drawImage(image, 0, 0);
+        map = sourceCtx.getImageData(0, 0, width, height).data;
+      },
+      draw(lon, lat) {
+        const c = Math.cos(lat), s = Math.sin(lat);
+        const pixels = frame.data;
+        for (let i = 0; i < normals.length; i += 6) {
+          const dest = normals[i], x = normals[i+1], y = normals[i+2], z = normals[i+3];
+          const k = normals[i+4], rim = normals[i+5];
+          const u = 1.5 + (lon + Math.atan2(x, z*c - y*s)) / (2*Math.PI);
+          const v = .5 - Math.asin(Math.min(1, Math.max(-1, y*c + z*s))) / Math.PI;
+          const src = 4 * (Math.min(height-1, Math.floor(v*height))*width + Math.floor((u%1)*width));
+          pixels[dest] = map[src]*k + 158*rim;
+          pixels[dest+1] = map[src+1]*k + 212*rim;
+          pixels[dest+2] = map[src+2]*k + 255*rim;
+          pixels[dest+3] = 255;
+        }
+        ctx.putImageData(frame, 0, 0);
+      }
+    };
+  }
+
   const stage = document.createElement('div');
   stage.className = 'journey-stage';
   const globe = document.createElement('div');
@@ -92,9 +141,21 @@
       <path stroke="white" stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round"/>
       <g><circle r="15" fill="#ff695a" fill-opacity=".3"/><circle r="7" fill="#e6493b" stroke="white" stroke-width="2.8"/></g>
     </svg>`;
-  const canvas = globe.querySelector('canvas');
-  const globeView = renderer(canvas);
-  if (!globeView) return;
+  let canvas = globe.querySelector('canvas');
+  let globeView;
+  function useSoftware() {
+    const replacement = document.createElement('canvas');
+    canvas.replaceWith(replacement);
+    canvas = replacement;
+    globeView = softwareRenderer(canvas);
+  }
+  try { globeView = renderer(canvas); } catch { /* GPU disabled by browser */ }
+  if (!globeView) useSoftware();
+  else canvas.addEventListener('webglcontextlost', () => {
+    useSoftware();
+    if (loaded) globeView.upload(texture);
+    resize();
+  }, { once: true });
   const line = globe.querySelector('path');
   const dot = globe.querySelector('g');
   const track = document.createElement('nav');
@@ -180,6 +241,11 @@
     if (!frame) frame = requestAnimationFrame(update);
   }
   function resize() {
+    if (!stage.isConnected) {
+      canvas.width = canvas.height = globeView.size || 640;
+      if (loaded) globeView.draw((places[0][0]-10)*rad, places[0][1]*.72*rad);
+      return;
+    }
     // Finish the layout change even if scrolling stops between Intro and Shanghai.
     // Temporarily remove the intro transform to measure the city's resting globe.
     globe.style.transition = 'none';
@@ -190,7 +256,7 @@
     const dy = start.top + start.height / 2 - end.top - end.height / 2;
     globe.style.setProperty('--opening-pose', 'translate(' + dx + 'px,' + dy + 'px) scale(' + start.width / end.width + ')');
     const size = Math.round(Math.max(start.width, end.width) * Math.min(2, devicePixelRatio));
-    canvas.width = canvas.height = size;
+    canvas.width = canvas.height = globeView.size || size;
     previous = -1;
     cancelAnimationFrame(frame);
     update();
@@ -213,9 +279,6 @@
     target.className = 'journey-anchor';
     target.id = entry.id;
     target.style.setProperty('--stop', i);
-    entry.removeAttribute('id');
-    entry.classList.add('journey-entry');
-    section.prepend(target);
     anchors.push({target, entry});
   });
   track.addEventListener('keydown', event => {
@@ -257,12 +320,14 @@
     dragged = false;
   }, true);
 
-  // Restore the original static entries if the device loses its graphics context.
-  function restore() {
+  // The globe stays in the introduction even when a sticky stage would
+  // crowd the text. Reuse the same canvas and controls on every resize.
+  function unmount() {
     if (!stage.isConnected) return;
     cancelAnimationFrame(frame);
+    frame = 0;
+    active = previous = -1;
     window.removeEventListener('scroll', schedule);
-    window.removeEventListener('resize', resize);
     anchors.forEach(({target, entry}) => {
       entry.id = target.id;
       entry.classList.remove('journey-entry');
@@ -270,7 +335,6 @@
     });
     section.before(intro);
     section.classList.remove('has-globe');
-    globe.remove();
     stage.replaceWith(title, board);
     stops.forEach(stop => {
       stop.inert = false;
@@ -278,29 +342,50 @@
       stop.querySelector('.journey-country')?.remove();
     });
   }
-  stops.forEach((stop, i) => {
-    if (stop === intro) return;
-    const country = document.createElement('p');
-    country.className = 'journey-country';
-    country.textContent = places[i][2];
-    stop.querySelector('.path-facts').prepend(country);
-  });
-  section.classList.add('has-globe');
-  section.append(stage);
-  stage.append(intro, title, board, track);
-  board.prepend(globe);
+  function layout() {
+    if (media.matches && CSS.supports('height: 100svh')) {
+      intro.classList.remove('still-journey');
+      anchors.forEach(({target, entry}) => {
+        entry.removeAttribute('id');
+        entry.classList.add('journey-entry');
+        section.prepend(target);
+      });
+      stops.forEach((stop, i) => {
+        if (stop === intro) return;
+        const country = document.createElement('p');
+        country.className = 'journey-country';
+        country.textContent = places[i][2];
+        stop.querySelector('.path-facts').prepend(country);
+      });
+      section.classList.add('has-globe');
+      // Show the intro before measuring the stage so the first paint doesn't fade in.
+      stage.classList.add('is-intro');
+      section.append(stage);
+      stage.append(intro, title, board, track);
+      board.prepend(globe);
+      window.addEventListener('scroll', schedule, { passive: true });
+    } else {
+      unmount();
+      intro.classList.add('still-journey');
+      orbit.prepend(globe);
+    }
+    resize();
+  }
   const texture = new Image();
   texture.onload = () => {
-    if (!stage.isConnected) return;
     globeView.upload(texture);
     loaded = true;
     resize();
   };
-  texture.onerror = restore;
+  texture.onerror = () => {
+    media.removeEventListener('change', layout);
+    window.removeEventListener('resize', resize);
+    unmount();
+    intro.classList.remove('still-journey');
+    globe.remove();
+  };
   texture.src = '/about/education/about-earth.jpg';
-  canvas.addEventListener('webglcontextlost', restore, { once: true });
-  media.addEventListener('change', restore, { once: true });
-  window.addEventListener('scroll', schedule, { passive: true });
+  media.addEventListener('change', layout);
   window.addEventListener('resize', resize);
-  resize();
+  layout();
 })();
